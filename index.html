@@ -49,11 +49,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pc{background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
 .sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
 .pr{margin-top:8px;align-items:stretch}.pr select{flex:1.1}.pr button{flex:.7;padding:8px;font-size:12px}
+.lnk{background:none;border:0;padding:0;text-transform:none;letter-spacing:0;font-size:inherit;font-weight:600;color:var(--ink);text-decoration:underline}
+.bdg{display:inline-block;padding:2px 9px;border:1px solid var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:6px;white-space:nowrap}
+.b3,.b0{background:var(--ink);color:var(--on)}.b5,.b0{outline:1px solid var(--ink);outline-offset:2px;margin:3px 3px 3px 9px}
+.ban{width:100%;height:110px;object-fit:cover;display:block;border:1px solid var(--ink);margin-top:12px}.ban0{background:var(--soft)}
+.phd{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.pc h2{font-size:30px}
 </style></head>
 <body>
 <header><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
 <main>
-<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button></div>
+<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button></div>
 <div id="mine">
 <div class="filters">
 <input id="q" name="closet-search" type="search" autocomplete="off" placeholder="Search city, bag, notes" aria-label="Search">
@@ -63,10 +69,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="list"></div>
 </div>
 <div id="comm" hidden><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
-<p style="text-align:center"><button class="ghost" id="so">Sign out</button></p>
+<div id="fol" hidden><div id="flist"></div></div>
+<div id="prof" hidden></div>
+<p style="text-align:center"><button class="ghost" id="mp">My profile</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
 <div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
+<div class="sheet" id="nm" hidden><div><h2>Pick your username</h2><p class="hint">This is the only name other people see. Your email is never shown.</p><input id="nu" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint" id="nmsg" role="status"></p><button type="button" id="nb">Continue</button></div></div>
 <div class="sheet" id="sheet" hidden><div id="form"></div></div>
 <script>
 var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='';
@@ -190,29 +199,100 @@ async function syncPublic(e){
  if(f.comfy){d.comfy=e.comfy;d.hours=e.hours;d.unit=e.unit}if(f.notes){d.what=e.what;d.notes=e.notes}
  return sb.from('public_outfits').upsert({id:e.id,username:username,place:(f.place&&e.city)?e.city:'',data:d});
 }
-function tab(c){document.getElementById('mine').hidden=c;document.getElementById('comm').hidden=!c;document.getElementById('tm').className=c?'off':'';document.getElementById('tc').className=c?'':'off';if(c)loadComm()}
+var VIEWS=['mine','comm','fol','prof'],curProf='',newBanner=null;
+function tab(v){
+ VIEWS.forEach(function(x){document.getElementById(x).hidden=x!==v});
+ document.getElementById('tm').className=v==='mine'?'':'off';document.getElementById('tc').className=v==='comm'?'':'off';document.getElementById('tfo').className=v==='fol'?'':'off';
+ if(v==='comm')loadComm();if(v==='fol')loadFol();
+}
+function badge(n){
+ if(n===null||n===undefined||n>100)return'';
+ if(n===0)return'<span class="bdg b0">✓ House of Nooir</span>';
+ return'<span class="bdg '+(n<=3?'b3':n<=5?'b5':n<=10?'b10':'b100')+'">'+(n<=10?'★ ':'')+'Club Nooir No. '+n+'</span>';
+}
+async function clubMap(rows){
+ var names=[],m={};rows.forEach(function(o){if(names.indexOf(o.username)<0)names.push(o.username)});
+ if(!names.length)return m;
+ var r=await sb.from('profiles').select('username,club_no').in('username',names);
+ (r.data||[]).forEach(function(p){m[p.username]=p.club_no});return m;
+}
+function cardHtml(o,m){
+ var d=o.data||{},ph=(d.photos||[]).filter(safeImg).slice(0,3),t=[],h='';
+ h+='<div class="pc"><div class="meta"><button type="button" class="lnk" data-u="'+encodeURIComponent(o.username)+'">@'+esc(o.username)+'</button>'+badge(m[o.username])+(o.place?' · '+esc(o.place):'')+(d.month?' · '+esc(mon(d.month)):'')+'</div>';
+ if(ph.length)h+='<div class="ph3">'+ph.map(function(p){return '<img alt="Outfit photo" src="'+p+'">'}).join('')+'</div>';
+ if(d.tOut)t.push(d.tOut+'°'+(d.tHome?' → '+d.tHome+'°':''));else if(RANGES.indexOf(d.range)>-1)t.push('In the '+d.range);
+ if(d.wind)t.push(d.wind);if(SKIES.indexOf(d.sky)>-1)t.push(d.sky);
+ if(t.length)h+='<div class="meta">'+esc(t.join(' · '))+'</div>';
+ ['felt','comfy'].forEach(function(k){if(d[k])h+='<span class="chip">'+esc(d[k])+'</span>'});
+ var np=nz(d).filter(function(p){return p&&TYPES.indexOf(p.type)>-1}).slice(0,6);
+ np.forEach(function(p){h+='<span class="chip">'+esc(pcLabel(p))+'</span>'});
+ if(np.length>1)h+='<div class="meta">Stacking '+np.length+' House of Nooir pieces</div>';
+ if(d.hours)h+='<div class="meta">Comfortable for '+esc(d.hours)+' '+(d.unit==='days'?'days':'hrs')+'</div>';
+ if(d.what)h+='<p>'+esc(d.what)+'</p>';if(d.notes)h+='<p>'+esc(d.notes)+'</p>';
+ return h+'<button type="button" class="ghost" data-r="'+encodeURIComponent(o.id)+'">Report</button></div>';
+}
 async function loadComm(){
  var q=v('cq'),box=document.getElementById('clist');box.innerHTML='<p class="hint">Loading…</p>';
  var r=sb.from('public_outfits').select('*').order('created_at',{ascending:false}).limit(40);
  if(q)r=r.ilike('place','%'+q.replace(/[%_,()]/g,' ')+'%');
  var x=await r;
  if(x.error){box.innerHTML='<div class="empty">Could not load: '+esc(x.error.message)+'</div>';return}
- var h='';
- (x.data||[]).forEach(function(o){
-  var d=o.data||{},ph=(d.photos||[]).filter(safeImg).slice(0,3),t=[];
-  h+='<div class="pc"><div class="meta">@'+esc(o.username)+(o.place?' · '+esc(o.place):'')+(d.month?' · '+esc(mon(d.month)):'')+'</div>';
-  if(ph.length)h+='<div class="ph3">'+ph.map(function(p){return '<img alt="Outfit photo" src="'+p+'">'}).join('')+'</div>';
-  if(d.tOut)t.push(d.tOut+'°'+(d.tHome?' → '+d.tHome+'°':''));else if(RANGES.indexOf(d.range)>-1)t.push('In the '+d.range);if(d.wind)t.push(d.wind);if(SKIES.indexOf(d.sky)>-1)t.push(d.sky);
-  if(t.length)h+='<div class="meta">'+esc(t.join(' · '))+'</div>';
-  ['felt','comfy'].forEach(function(k){if(d[k])h+='<span class="chip">'+esc(d[k])+'</span>'});
-  var np=nz(d).filter(function(p){return p&&TYPES.indexOf(p.type)>-1}).slice(0,6);
-  np.forEach(function(p){h+='<span class="chip">'+esc(pcLabel(p))+'</span>'});
-  if(np.length>1)h+='<div class="meta">Stacking '+np.length+' House of Nooir pieces</div>';
-  if(d.hours)h+='<div class="meta">Comfortable for '+esc(d.hours)+' '+(d.unit==='days'?'days':'hrs')+'</div>';
-  if(d.what)h+='<p>'+esc(d.what)+'</p>';if(d.notes)h+='<p>'+esc(d.notes)+'</p>';
-  h+='<button type="button" class="ghost" data-r="'+encodeURIComponent(o.id)+'">Report</button></div>';
- });
- box.innerHTML=h||'<div class="empty">'+(q?'No shared outfits for that place yet.':'Nothing shared yet. Choose “Share with community” when you save an outfit.')+'</div>';
+ var cl=await sb.from('profiles').select('username,club_no').not('club_no','is',null).lte('club_no',10).order('club_no');
+ var rows=x.data||[],m=await clubMap(rows),top='',cards='',ic=cl.data||[];
+ if(ic.length&&!q)top='<div class="note"><p><b>Inner Circle</b></p><p>'+ic.map(function(p){return '<button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+badge(p.club_no)}).join(' ')+'</p></div>';
+ rows.forEach(function(o){cards+=cardHtml(o,m)});
+ box.innerHTML=top+(cards||'<div class="empty">'+(q?'No shared outfits for that place yet.':'Nothing shared yet. Choose “Share with community” when you save an outfit.')+'</div>');
+}
+async function loadFol(){
+ var box=document.getElementById('flist');box.innerHTML='<p class="hint">Loading…</p>';
+ var f=await sb.from('follows').select('followee').eq('follower',user.id),ids=(f.data||[]).map(function(x){return x.followee});
+ if(!ids.length){box.innerHTML='<div class="empty">You’re not following anyone yet. Tap a username in the Community tab to follow people.</div>';return}
+ var x=await sb.from('public_outfits').select('*').in('user_id',ids).order('created_at',{ascending:false}).limit(40),rows=x.data||[],m=await clubMap(rows);
+ box.innerHTML=rows.map(function(o){return cardHtml(o,m)}).join('')||'<div class="empty">The people you follow haven’t shared an outfit yet.</div>';
+}
+async function openProfile(name){
+ curProf=name;newBanner=null;tab('prof');
+ var box=document.getElementById('prof');box.innerHTML='<p class="hint">Loading…</p>';
+ var r=await sb.from('profiles').select('*').eq('username',name).maybeSingle(),p=r.data;
+ if(!p){box.innerHTML='<div class="empty">We couldn’t find that profile.</div>';return}
+ var me=p.user_id===user.id,n=p.club_no,club=n!==null&&n!==undefined&&n<=100,inner=club&&n<=10;
+ var cnt=function(col){return sb.from('follows').select('*',{count:'exact',head:true}).eq(col,p.user_id)};
+ var res=await Promise.all([cnt('followee'),cnt('follower'),sb.from('follows').select('follower').eq('follower',user.id).eq('followee',p.user_id).maybeSingle(),sb.from('public_outfits').select('*').eq('user_id',p.user_id).order('created_at',{ascending:false}).limit(30)]);
+ var isF=!!res[2].data,pub=res[3].data||[],m={};m[p.username]=n;
+ var h='<button type="button" class="ghost" data-back="1">Back</button>';
+ if(club)h+=safeImg(p.banner)?'<img class="ban" alt="" src="'+p.banner+'">':'<div class="ban ban0"></div>';
+ h+='<div class="pc"><div class="phd"><div class="av">'+esc(p.username.slice(0,2).toUpperCase())+'</div><div><h2>@'+esc(p.username)+'</h2><div>'+badge(n)+'</div></div></div>';
+ if(inner&&p.title)h+='<p class="meta">'+esc(p.title)+'</p>';
+ if(n!==null&&n<=3&&p.shoutout)h+='<div class="note"><p>'+esc(p.shoutout)+'</p></div>';
+ if(p.bio)h+='<p>'+esc(p.bio)+'</p>';
+ h+='<p class="meta">'+(res[0].count||0)+' followers · '+(res[1].count||0)+' following</p>';
+ if(!me)h+='<button type="button" class="'+(isF?'ghost':'')+'" data-f="'+p.user_id+':'+(isF?1:0)+'">'+(isF?'Following':'Follow')+'</button>';
+ h+='</div>';
+ if(me){
+  h+='<div class="sharebox"><label>Edit your profile</label><label for="pb">Bio</label><textarea id="pb" maxlength="160">'+esc(p.bio)+'</textarea>';
+  if(club)h+='<label for="pbn">Banner photo</label><input id="pbn" type="file" accept="image/*">';else h+='<p class="hint">Banners are for Club Nooir members.</p>';
+  if(inner)h+='<label for="pt">Title</label><input id="pt" maxlength="30" value="'+esc(p.title).replace(/"/g,'&quot;')+'" placeholder="Bag Collector"><label for="pp">Pinned outfit</label><select id="pp"><option value="">None</option>'+pub.map(function(o){return '<option value="'+encodeURIComponent(o.id)+'"'+(p.pinned===o.id?' selected':'')+'>'+esc((o.data&&o.data.month?mon(o.data.month):'Outfit')+(o.place?' · '+o.place:''))+'</option>'}).join('')+'</select>';
+  h+='<p class="hint" id="pmsg" role="status"></p><button type="button" id="psv">Save profile</button></div>';
+ }
+ var pin=inner&&p.pinned?pub.filter(function(o){return o.id===p.pinned})[0]:null;
+ if(pin)h+='<p class="meta" style="margin-top:18px">Pinned</p>'+cardHtml(pin,m);
+ var rest=pub.filter(function(o){return !pin||o.id!==pin.id});
+ h+=rest.map(function(o){return cardHtml(o,m)}).join('')||(pin?'':'<div class="empty">No shared outfits yet.</div>');
+ box.innerHTML=h;
+}
+function bannerFrom(file){return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var W=900,H=300,c=document.createElement('canvas');c.width=W;c.height=H;var sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);res(c.toDataURL('image/jpeg',.7))};im.onerror=function(){res(null)};im.src=r.result};r.readAsDataURL(file)})}
+async function saveProf(b){
+ var m=document.getElementById('pmsg');b.disabled=true;m.textContent='Saving…';
+ var u={bio:v('pb')},t=document.getElementById('pt'),pp=document.getElementById('pp');
+ if(t)u.title=t.value.trim();if(pp)u.pinned=decodeURIComponent(pp.value);if(newBanner)u.banner=newBanner;
+ var r=await sb.from('profiles').update(u).eq('user_id',user.id);
+ if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
+ openProfile(curProf);
+}
+function cardClick(ev){
+ var u=ev.target.closest('button[data-u]');if(u){openProfile(decodeURIComponent(u.getAttribute('data-u')));return}
+ var b=ev.target.closest('button[data-r]');if(!b)return;b.disabled=true;
+ sb.from('reports').insert({outfit_id:decodeURIComponent(b.getAttribute('data-r'))}).then(function(r){b.textContent=r.error?'Could not report':'Reported. Thank you.'});
 }
 async function del(){
  var b=document.getElementById('dl');
@@ -239,6 +319,7 @@ async function start(u){
  var r=await sb.from('outfits').select('id,data');
  items=(r.data||[]).map(function(x){var o=x.data;o.id=x.id;if(!o.photos)o.photos=[];return o});
  render();legacy();
+ if(!username)document.getElementById('nm').hidden=false;
 }
 function legacy(){
  var n=0;try{n=JSON.parse(localStorage.getItem(KEY)||'[]').length}catch(e){}
@@ -256,10 +337,30 @@ async function imp(){
  loc.forEach(function(e){if(!items.some(function(x){return x.id===e.id}))items.push(e)});legacy();render();
 }
 document.getElementById('si').onclick=function(){doAuth(false)};document.getElementById('su').onclick=function(){doAuth(true)};
-document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';tab(false);render();document.getElementById('auth').hidden=false};
-document.getElementById('tm').onclick=function(){tab(false)};document.getElementById('tc').onclick=function(){tab(true)};
+document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';tab('mine');render();document.getElementById('auth').hidden=false};
+document.getElementById('tm').onclick=function(){tab('mine')};document.getElementById('tc').onclick=function(){tab('comm')};document.getElementById('tfo').onclick=function(){tab('fol')};
 document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
-document.getElementById('clist').onclick=async function(ev){var b=ev.target.closest('button[data-r]');if(!b)return;b.disabled=true;var r=await sb.from('reports').insert({outfit_id:decodeURIComponent(b.getAttribute('data-r'))});b.textContent=r.error?'Could not report':'Reported. Thank you.'};
+document.getElementById('clist').onclick=cardClick;document.getElementById('flist').onclick=cardClick;
+document.getElementById('mp').onclick=function(){if(username)openProfile(username)};
+document.getElementById('prof').onclick=async function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ if(b.getAttribute('data-back')){tab('comm');return}
+ var f=b.getAttribute('data-f');
+ if(f){var a=f.split(':');b.disabled=true;if(a[1]==='1'){await sb.from('follows').delete().eq('follower',user.id).eq('followee',a[0])}else{await sb.from('follows').insert({followee:a[0]})}openProfile(curProf);return}
+ if(b.id==='psv'){saveProf(b);return}
+ cardClick(ev);
+};
+document.getElementById('prof').onchange=async function(ev){if(ev.target.id==='pbn'&&ev.target.files[0]){newBanner=await bannerFrom(ev.target.files[0]);var pm=document.getElementById('pmsg');if(pm)pm.textContent=newBanner?'Banner ready. Tap Save profile.':'Could not read that photo.'}};
+document.getElementById('nb').onclick=async function(){
+ var un=document.getElementById('nu').value.trim(),m=document.getElementById('nmsg');
+ if(!/^[A-Za-z0-9_.]{3,20}$/.test(un)){m.textContent='Use 3-20 letters, numbers, _ or .';return}
+ this.disabled=true;
+ var pr=await sb.from('profiles').insert({username:un});
+ if(pr.error){this.disabled=false;m.textContent=pr.error.code==='23505'?'That username is taken. Try another.':pr.error.message;return}
+ username=un;var g=await sb.from('profiles').select('club_no').eq('user_id',user.id).maybeSingle(),n=g.data?g.data.club_no:null;
+ document.getElementById('nm').innerHTML='<div><h2>Welcome, @'+esc(un)+'</h2><p>You’re in.'+badge(n)+'</p><button type="button" id="ng">Let’s go</button></div>';
+ document.getElementById('ng').onclick=function(){document.getElementById('nm').hidden=true};
+};
 document.getElementById('add').onclick=function(){openForm(null)};
 document.getElementById('list').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))};
 document.getElementById('list').onkeydown=function(ev){if(ev.key==='Enter'){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))}};
