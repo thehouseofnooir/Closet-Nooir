@@ -45,23 +45,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .bar{display:flex;gap:10px;margin-top:24px}.bar>*{flex:1}
 [hidden]{display:none!important}
 .note{border:1px solid var(--ink);padding:10px 14px;margin:14px 0;background:var(--card)}.note p{margin:0}.note button{margin-top:8px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
+.pc{background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
+.sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
 </style></head>
 <body>
 <header><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
 <main>
+<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button></div>
+<div id="mine">
 <div class="filters">
-<input id="q" type="search" placeholder="Search city, bag, notes" aria-label="Search">
+<input id="q" name="closet-search" type="search" autocomplete="off" placeholder="Search city, bag, notes" aria-label="Search">
 <select id="tf" aria-label="Temperature filter"><option value="">Any temp</option><option value="0-39">Under 40°</option><option value="40-54">40–54°</option><option value="55-69">55–69°</option><option value="70-200">70° and up</option></select>
 </div>
 <div id="lg" class="note" hidden></div>
 <div id="list"></div>
+</div>
+<div id="comm" hidden><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
 <p style="text-align:center"><button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
-<div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
+<div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
 <div class="sheet" id="sheet" hidden><div id="form"></div></div>
 <script>
-var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null;
+var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={};
+var SHARE_F=[['photos','Photos'],['bag','Bag'],['month','Month and year'],['place','City or place'],['temps','Temperatures'],['wind','Wind'],['felt','How it felt'],['comfy','Temperature comfort'],['notes','Notes']];
+var SHARE_ON={photos:1,bag:1,month:1,temps:1,wind:1,felt:1,comfy:1};
 var KEY='noir-closet-v1',items=[],cur=null,photos=[],felt='',comfy='',delArmed=false;
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -86,7 +95,7 @@ function render(){
 function openForm(id){
  cur=items.filter(function(e){return e.id===id})[0]||null;delArmed=false;
  var e=cur||{date:today(),city:'',bag:'',tOut:'',tHome:'',wind:'',felt:'',hours:'',what:'',comp:false,notes:'',future:'',photo:''};
- photos=(e.photos||[]).slice();felt=e.felt;comfy=e.comfy||'';
+ photos=(e.photos||[]).slice();felt=e.felt;comfy=e.comfy||'';shareOn=!!(e.share&&e.share.on);shareF=e.share&&e.share.f?Object.assign({},e.share.f):Object.assign({},SHARE_ON);
  var f=document.getElementById('form');
  f.innerHTML='<h2>'+(cur?'Edit outfit':'New outfit')+'</h2>'+
  '<label for="ph">Photos (up to 3)</label><input id="ph" type="file" accept="image/*" multiple><p class="hint">Try a full-length shot, a detail shot, and one outside in the weather.</p><div id="thumbs"></div>'+
@@ -101,13 +110,19 @@ function openForm(id){
  '<label><input id="cp" type="checkbox" style="width:auto" '+(e.comp?'checked':'')+'> I got compliments</label>'+
  '<label for="nt">Notes</label><textarea id="nt">'+esc(e.notes)+'</textarea>'+
  '<label for="fu">Note to future me</label><p class="hint">What do you want to remember the next time this weather comes around?</p><textarea id="fu">'+esc(e.future)+'</textarea>'+
+ '<label>Who can see this outfit?</label><div class="opts" id="sh"><button type="button" class="'+(shareOn?'':'on')+'">Just me</button><button type="button" class="'+(shareOn?'on':'')+'">Share with community</button></div>'+
+ '<div id="shbox" class="sharebox"'+(shareOn?'':' hidden')+'><p class="hint">Choose exactly what others can see. Your email is never shown, and your note to future me is never shared.</p>'+
+ (username?'<p class="hint">Sharing as <b>@'+esc(username)+'</b></p>':'<label for="un">Pick a public username</label><input id="un" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint">This is the only name others will see.</p>')+
+ SHARE_F.map(function(f){return '<label><input type="checkbox" data-f="'+f[0]+'"'+(shareF[f[0]]?' checked':'')+'> '+f[1]+'</label>'}).join('')+'</div>'+
  '<p class="hint" id="msg" role="status"></p>'+
  '<div class="bar"><button type="button" class="ghost" id="cn">Close</button><button type="button" id="sv">Save outfit</button></div>'+
  (cur?'<div class="bar"><button type="button" class="ghost" id="dl">Delete outfit</button></div>':'');
  document.getElementById('sheet').hidden=false;window.scrollTo(0,0);
  document.getElementById('ph').onchange=pick;document.getElementById('thumbs').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;photos.splice(+b.getAttribute('data-i'),1);drawThumbs()};drawThumbs();
  document.getElementById('fl').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;felt=felt===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===felt?'on':''})};
- document.getElementById('cf').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;comfy=comfy===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===comfy?'on':''})};document.getElementById('cn').onclick=close;document.getElementById('sv').onclick=save;
+ document.getElementById('cf').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;comfy=comfy===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===comfy?'on':''})};document.getElementById('sh').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;shareOn=b.textContent!=='Just me';[].forEach.call(this.children,function(c){c.className=c===b?'on':''});document.getElementById('shbox').hidden=!shareOn};
+ document.getElementById('shbox').onchange=function(ev){var f=ev.target.getAttribute('data-f');if(f)shareF[f]=ev.target.checked?1:0};
+ document.getElementById('cn').onclick=close;document.getElementById('sv').onclick=save;
  var d=document.getElementById('dl');if(d)d.onclick=del;
 }
 function close(){document.getElementById('sheet').hidden=true}
@@ -126,17 +141,58 @@ function pick(ev){
 function v(id){return document.getElementById(id).value.trim()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 async function save(){
- var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:v('ct'),bag:v('bg'),tOut:v('to'),tHome:v('th'),wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos};
+ var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:v('ct'),bag:v('bg'),tOut:v('to'),tHome:v('th'),wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos,share:{on:shareOn,f:shareF}};
  var b=document.getElementById('sv'),m=document.getElementById('msg');b.disabled=true;m.textContent='Saving…';
+ if(shareOn&&!username){
+  var un=v('un');
+  if(!/^[A-Za-z0-9_.]{3,20}$/.test(un)){b.disabled=false;m.textContent='Pick a username with 3-20 letters, numbers, _ or .';return}
+  var pr=await sb.from('profiles').insert({username:un});
+  if(pr.error){b.disabled=false;m.textContent=pr.error.code==='23505'?'That username is taken. Try another.':'Could not save username: '+pr.error.message;return}
+  username=un;
+ }
  var d=Object.assign({},e);delete d.id;
  var r=await sb.from('outfits').upsert({id:e.id,data:d});
  if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
  if(cur){items=items.map(function(x){return x.id===e.id?e:x})}else{items.push(e)}
- close();render();
+ var pb=await syncPublic(e);render();
+ if(pb&&pb.error){b.disabled=false;m.textContent='Saved to your closet, but sharing failed: '+pb.error.message;return}
+ close();
+}
+function safeImg(p){return typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p)}
+function mon(m){try{return new Date(m+'-15T12:00:00').toLocaleDateString(undefined,{month:'short',year:'numeric'})}catch(e){return m}}
+async function syncPublic(e){
+ if(!e.share||!e.share.on||!username)return sb.from('public_outfits').delete().eq('id',e.id);
+ var f=e.share.f,d={};
+ if(f.photos)d.photos=e.photos;if(f.bag&&e.bag)d.bag=e.bag;if(f.month)d.month=e.date.slice(0,7);
+ if(f.temps){d.tOut=e.tOut;d.tHome=e.tHome}if(f.wind)d.wind=e.wind;if(f.felt)d.felt=e.felt;
+ if(f.comfy){d.comfy=e.comfy;d.hours=e.hours;d.unit=e.unit}if(f.notes){d.what=e.what;d.notes=e.notes}
+ return sb.from('public_outfits').upsert({id:e.id,username:username,place:(f.place&&e.city)?e.city:'',data:d});
+}
+function tab(c){document.getElementById('mine').hidden=c;document.getElementById('comm').hidden=!c;document.getElementById('tm').className=c?'off':'';document.getElementById('tc').className=c?'':'off';if(c)loadComm()}
+async function loadComm(){
+ var q=v('cq'),box=document.getElementById('clist');box.innerHTML='<p class="hint">Loading…</p>';
+ var r=sb.from('public_outfits').select('*').order('created_at',{ascending:false}).limit(40);
+ if(q)r=r.ilike('place','%'+q.replace(/[%_,()]/g,' ')+'%');
+ var x=await r;
+ if(x.error){box.innerHTML='<div class="empty">Could not load: '+esc(x.error.message)+'</div>';return}
+ var h='';
+ (x.data||[]).forEach(function(o){
+  var d=o.data||{},ph=(d.photos||[]).filter(safeImg).slice(0,3),t=[];
+  h+='<div class="pc"><div class="meta">@'+esc(o.username)+(o.place?' · '+esc(o.place):'')+(d.month?' · '+esc(mon(d.month)):'')+'</div>';
+  if(ph.length)h+='<div class="ph3">'+ph.map(function(p){return '<img alt="Outfit photo" src="'+p+'">'}).join('')+'</div>';
+  if(d.tOut)t.push(d.tOut+'°'+(d.tHome?' → '+d.tHome+'°':''));if(d.wind)t.push(d.wind);
+  if(t.length)h+='<div class="meta">'+esc(t.join(' · '))+'</div>';
+  ['felt','comfy','bag'].forEach(function(k){if(d[k])h+='<span class="chip">'+esc(d[k])+'</span>'});
+  if(d.hours)h+='<div class="meta">Comfortable for '+esc(d.hours)+' '+(d.unit==='days'?'days':'hrs')+'</div>';
+  if(d.what)h+='<p>'+esc(d.what)+'</p>';if(d.notes)h+='<p>'+esc(d.notes)+'</p>';
+  h+='<button type="button" class="ghost" data-r="'+encodeURIComponent(o.id)+'">Report</button></div>';
+ });
+ box.innerHTML=h||'<div class="empty">'+(q?'No shared outfits for that place yet.':'Nothing shared yet. Choose “Share with community” when you save an outfit.')+'</div>';
 }
 async function del(){
  var b=document.getElementById('dl');
  if(!delArmed){delArmed=true;b.textContent='Tap again to delete for good';return}
+ await sb.from('public_outfits').delete().eq('id',cur.id);
  var r=await sb.from('outfits').delete().eq('id',cur.id);
  if(r.error){document.getElementById('msg').textContent='Could not delete: '+r.error.message;return}
  items=items.filter(function(x){return x.id!==cur.id});close();render();
@@ -153,6 +209,8 @@ async function doAuth(up){
 }
 async function start(u){
  user=u;document.getElementById('auth').hidden=true;
+ var clr=function(){document.getElementById('q').value='';document.getElementById('cq').value='';render()};clr();setTimeout(clr,600);
+ var pf=await sb.from('profiles').select('username').eq('user_id',u.id).maybeSingle();username=pf.data?pf.data.username:'';
  var r=await sb.from('outfits').select('id,data');
  items=(r.data||[]).map(function(x){var o=x.data;o.id=x.id;if(!o.photos)o.photos=[];return o});
  render();legacy();
@@ -173,7 +231,10 @@ async function imp(){
  loc.forEach(function(e){if(!items.some(function(x){return x.id===e.id}))items.push(e)});legacy();render();
 }
 document.getElementById('si').onclick=function(){doAuth(false)};document.getElementById('su').onclick=function(){doAuth(true)};
-document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;render();document.getElementById('auth').hidden=false};
+document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';tab(false);render();document.getElementById('auth').hidden=false};
+document.getElementById('tm').onclick=function(){tab(false)};document.getElementById('tc').onclick=function(){tab(true)};
+document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
+document.getElementById('clist').onclick=async function(ev){var b=ev.target.closest('button[data-r]');if(!b)return;b.disabled=true;var r=await sb.from('reports').insert({outfit_id:decodeURIComponent(b.getAttribute('data-r'))});b.textContent=r.error?'Could not report':'Reported. Thank you.'};
 document.getElementById('add').onclick=function(){openForm(null)};
 document.getElementById('list').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))};
 document.getElementById('list').onkeydown=function(ev){if(ev.key==='Enter'){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))}};
