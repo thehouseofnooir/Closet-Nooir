@@ -48,6 +48,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
 .pc{background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
 .sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
+.pr{margin-top:8px;align-items:stretch}.pr select{flex:1.1}.pr button{flex:.7;padding:8px;font-size:12px}
 </style></head>
 <body>
 <header><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
@@ -68,9 +69,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
 <div class="sheet" id="sheet" hidden><div id="form"></div></div>
 <script>
-var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={};
-var SHARE_F=[['photos','Photos'],['bag','Bag'],['month','Month and year'],['place','City or place'],['temps','Temperatures'],['wind','Wind'],['felt','How it felt'],['comfy','Temperature comfort'],['notes','Notes']];
-var SHARE_ON={photos:1,bag:1,month:1,temps:1,wind:1,felt:1,comfy:1};
+var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='';
+var RANGES=['30s or colder','40s','50s','60s','70s','80s','90s or hotter'],SKIES=['Sunny','Cloudy','Rainy','Snowy'];
+function rmid(r){var i=RANGES.indexOf(r);return i<0?null:35+i*10}
+var TYPES=['Bag','Top','Dress','Skirt','Pants','Jacket','Accessory','Other'];
+function nz(e){if(e.nooir)return e.nooir;if(!e.bag)return[];var t=String(e.bag),m=t.match(/\d+/g),ty=/dress/i.test(t)?'Dress':/skirt/i.test(t)?'Skirt':/pants|trouser/i.test(t)?'Pants':/jacket|coat/i.test(t)?'Jacket':/top|shirt|blouse/i.test(t)?'Top':'Bag';return m?m.map(function(n){return{type:ty,no:n}}):[{type:ty,no:''}]}
+function pcLabel(p){var n=String(p.no||'').trim().replace(/^no\.?\s*/i,'').replace(/^#/,'');return p.type+(n?' #'+n:'')}
+var SHARE_F=[['photos','Photos'],['nooir','House of Nooir pieces'],['month','Month and year'],['place','City or place'],['temps','Temperatures'],['wind','Wind'],['felt','How it felt'],['comfy','Temperature comfort'],['notes','Notes']];
+var SHARE_ON={photos:1,nooir:1,month:1,temps:1,wind:1,felt:1,comfy:1};
 var KEY='noir-closet-v1',items=[],cur=null,photos=[],felt='',comfy='',delArmed=false;
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -79,34 +85,37 @@ function render(){
  var q=document.getElementById('q').value.toLowerCase(),tf=document.getElementById('tf').value,lo=-999,hi=999;
  if(tf){var p=tf.split('-');lo=+p[0];hi=+p[1]}
  var out=items.filter(function(e){
-  var t=(e.city+' '+e.bag+' '+e.notes+' '+e.future+' '+e.what).toLowerCase();
+  var t=(e.city+' '+nz(e).map(pcLabel).join(' ')+' '+e.notes+' '+e.future+' '+e.what).toLowerCase();
   if(q&&t.indexOf(q)<0)return false;
-  if(tf){var n=e.tOut===''?null:+e.tOut;if(n===null||n<lo||n>hi)return false}
+  if(tf){var n=e.tOut!==''?+e.tOut:rmid(e.range);if(n===null||n<lo||n>hi)return false}
   return true}).sort(function(a,b){return b.date.localeCompare(a.date)});
  var h='';
  out.forEach(function(e){
-  var temps=e.tOut!==''?e.tOut+'°'+(e.tHome!==''?' → '+e.tHome+'°':''):'';
+  var temps=e.tOut!==''?e.tOut+'°'+(e.tHome!==''?' → '+e.tHome+'°':''):(e.range?'In the '+e.range:'');
   h+='<div class="entry" tabindex="0" role="button" data-id="'+e.id+'">'+(e.photos&&e.photos[0]?'<img alt="Outfit photo" src="'+e.photos[0]+'">':'<div class="noimg"></div>')+
-  '<div><h2>'+esc(fmt(e.date))+'</h2><div class="meta">'+esc([e.city,temps,e.wind].filter(Boolean).join(' · '))+'</div>'+
-  (e.photos&&e.photos.length>1?'<span class="chip">'+e.photos.length+' photos</span>':'')+(e.felt?'<span class="chip">'+esc(e.felt)+'</span>':'')+(e.comfy?'<span class="chip">'+esc(e.comfy)+'</span>':'')+(e.comp?'<span class="chip">Got compliments</span>':'')+(e.bag?'<span class="chip">'+esc(e.bag)+'</span>':'')+
+  '<div><h2>'+esc(fmt(e.date))+'</h2><div class="meta">'+esc([e.city,temps,e.wind,e.sky].filter(Boolean).join(' · '))+'</div>'+
+  (e.photos&&e.photos.length>1?'<span class="chip">'+e.photos.length+' photos</span>':'')+(e.felt?'<span class="chip">'+esc(e.felt)+'</span>':'')+(e.comfy?'<span class="chip">'+esc(e.comfy)+'</span>':'')+(e.comp?'<span class="chip">Got compliments</span>':'')+nz(e).map(function(p){return '<span class="chip">'+esc(pcLabel(p))+'</span>'}).join('')+(nz(e).length>1?'<div class="meta">Stacking '+nz(e).length+' House of Nooir pieces</div>':'')+
   (e.hours!==''?'<div class="meta">Comfortable for '+esc(e.hours)+' '+(e.unit==='days'?(+e.hours===1?'day':'days'):(+e.hours===1?'hr':'hrs'))+'</div>':'')+'</div></div>'});
  document.getElementById('list').innerHTML=h||'<div class="empty">'+(items.length?'No outfits match that search.':'No outfits yet. Tap “New outfit” and take a photo before you head out.')+'</div>';
 }
 function openForm(id){
  cur=items.filter(function(e){return e.id===id})[0]||null;delArmed=false;
  var e=cur||{date:today(),city:'',bag:'',tOut:'',tHome:'',wind:'',felt:'',hours:'',what:'',comp:false,notes:'',future:'',photo:''};
- photos=(e.photos||[]).slice();felt=e.felt;comfy=e.comfy||'';shareOn=!!(e.share&&e.share.on);shareF=e.share&&e.share.f?Object.assign({},e.share.f):Object.assign({},SHARE_ON);
+ photos=(e.photos||[]).slice();pieces=nz(e).map(function(p){return{type:p.type,no:String(p.no||'')}});felt=e.felt;comfy=e.comfy||'';mode=e.mode||'today';rng=e.range||'';sky=e.sky||'';shareOn=!!(e.share&&e.share.on);shareF=e.share&&e.share.f?Object.assign({},e.share.f):Object.assign({},SHARE_ON);if(shareF.nooir===undefined)shareF.nooir=shareF.bag!==undefined?shareF.bag:1;
  var f=document.getElementById('form');
  f.innerHTML='<h2>'+(cur?'Edit outfit':'New outfit')+'</h2>'+
+ '<div class="opts" id="md" style="margin-top:12px"><button type="button">Today</button><button type="button">Looking back</button></div>'+
  '<label for="ph">Photos (up to 3)</label><input id="ph" type="file" accept="image/*" multiple><p class="hint">Try a full-length shot, a detail shot, and one outside in the weather.</p><div id="thumbs"></div>'+
  '<div class="row"><div><label for="dt">Date</label><input id="dt" type="date" value="'+e.date+'"></div><div><label for="ct">City</label><input id="ct" value="'+esc(e.city).replace(/"/g,'&quot;')+'" placeholder="New York"></div></div>'+
- '<label for="bg">Bag</label><input id="bg" value="'+esc(e.bag).replace(/"/g,'&quot;')+'" placeholder="House of Noir No. 7">'+
- '<div class="row"><div><label for="to">Temp when you left (°F)</label><input id="to" type="number" inputmode="numeric" value="'+e.tOut+'"></div><div><label for="th">Temp when you got home</label><input id="th" type="number" inputmode="numeric" value="'+e.tHome+'"></div></div>'+
+ '<label>House of Nooir pieces</label><p class="hint">Add each House of Nooir piece you’re wearing, with its number. Every piece is one of one.</p><div id="pcs"></div><button type="button" class="ghost" id="addp" style="margin-top:8px">+ Add a piece</button>'+
+ '<div class="td"><div class="row"><div><label for="to">Temp when you left (°F)</label><input id="to" type="number" inputmode="numeric" value="'+e.tOut+'"></div><div><label for="th">Temp when you got home</label><input id="th" type="number" inputmode="numeric" value="'+e.tHome+'"></div></div></div>'+
+ '<div class="ps"><label>About how warm was it?</label><p class="hint">Go by feel. A rough guess is fine.</p><div class="opts" id="rg">'+RANGES.map(function(x){return '<button type="button" class="'+(rng===x?'on':'')+'">'+x+'</button>'}).join('')+'</div></div>'+
  '<label for="wd">Wind</label><select id="wd"><option value="">Not sure</option>'+['Calm','Breezy','Windy'].map(function(w){return '<option'+(e.wind===w?' selected':'')+'>'+w+'</option>'}).join('')+'</select>'+
+ '<label>Weather</label><div class="opts" id="sk">'+SKIES.map(function(x){return '<button type="button" class="'+(sky===x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
  '<label>How did it feel?</label><div class="opts" id="fl">'+['Felt great','Just okay','Not right'].map(function(x){return '<button type="button" class="'+(felt===x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
  '<label>How was the temperature?</label><div class="opts" id="cf">'+['Too cold','A bit cold','Just right','A bit warm','Too hot'].map(function(x){return '<button type="button" class="'+(comfy===x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
- '<label for="hr">How long did it stay comfortable?</label><div class="row"><input id="hr" type="number" inputmode="decimal" value="'+e.hours+'"><select id="hu"><option'+(e.unit!=='days'?' selected':'')+'>hours</option><option'+(e.unit==='days'?' selected':'')+'>days</option></select></div><p class="hint">Some outfits work all week. Choose days if that’s the case.</p>'+
- '<label for="wh">What changed during the day?</label><p class="hint">Example: felt good until the sun went down, then the wind got to me.</p><textarea id="wh">'+esc(e.what)+'</textarea>'+
+ '<div class="td"><label for="hr">How long did it stay comfortable?</label><div class="row"><input id="hr" type="number" inputmode="decimal" value="'+e.hours+'"><select id="hu"><option'+(e.unit!=='days'?' selected':'')+'>hours</option><option'+(e.unit==='days'?' selected':'')+'>days</option></select></div><p class="hint">Some outfits work all week. Choose days if that’s the case.</p></div>'+
+ '<div class="td"><label for="wh">What changed during the day?</label><p class="hint">Example: felt good until the sun went down, then the wind got to me.</p><textarea id="wh">'+esc(e.what)+'</textarea></div>'+
  '<label><input id="cp" type="checkbox" style="width:auto" '+(e.comp?'checked':'')+'> I got compliments</label>'+
  '<label for="nt">Notes</label><textarea id="nt">'+esc(e.notes)+'</textarea>'+
  '<label for="fu">Note to future me</label><p class="hint">What do you want to remember the next time this weather comes around?</p><textarea id="fu">'+esc(e.future)+'</textarea>'+
@@ -120,7 +129,15 @@ function openForm(id){
  document.getElementById('sheet').hidden=false;window.scrollTo(0,0);
  document.getElementById('ph').onchange=pick;document.getElementById('thumbs').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;photos.splice(+b.getAttribute('data-i'),1);drawThumbs()};drawThumbs();
  document.getElementById('fl').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;felt=felt===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===felt?'on':''})};
- document.getElementById('cf').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;comfy=comfy===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===comfy?'on':''})};document.getElementById('sh').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;shareOn=b.textContent!=='Just me';[].forEach.call(this.children,function(c){c.className=c===b?'on':''});document.getElementById('shbox').hidden=!shareOn};
+ document.getElementById('cf').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;comfy=comfy===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===comfy?'on':''})};function setM(m){mode=m;[].forEach.call(document.querySelectorAll('.td'),function(x){x.hidden=m==='past'});[].forEach.call(document.querySelectorAll('.ps'),function(x){x.hidden=m!=='past'});var c=document.getElementById('md').children;c[0].className=m==='past'?'':'on';c[1].className=m==='past'?'on':''}
+ setM(mode);
+ document.getElementById('md').onclick=function(ev){var b=ev.target.closest('button');if(b)setM(b.textContent==='Looking back'?'past':'today')};
+ ['rg','sk'].forEach(function(id){document.getElementById(id).onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var t=b.textContent;if(id==='rg'){rng=rng===t?'':t}else{sky=sky===t?'':t}var cv=id==='rg'?rng:sky;[].forEach.call(this.children,function(c){c.className=c.textContent===cv?'on':''})}});
+ drawPieces();
+ document.getElementById('addp').onclick=function(){pieces.push({type:'Bag',no:''});drawPieces()};
+ document.getElementById('pcs').oninput=function(ev){var k=ev.target.getAttribute('data-k'),i=+ev.target.getAttribute('data-i');if(k&&pieces[i])pieces[i][k]=ev.target.value};
+ document.getElementById('pcs').onclick=function(ev){var x=ev.target.getAttribute('data-x');if(x!==null){pieces.splice(+x,1);drawPieces()}};
+ document.getElementById('sh').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;shareOn=b.textContent!=='Just me';[].forEach.call(this.children,function(c){c.className=c===b?'on':''});document.getElementById('shbox').hidden=!shareOn};
  document.getElementById('shbox').onchange=function(ev){var f=ev.target.getAttribute('data-f');if(f)shareF[f]=ev.target.checked?1:0};
  document.getElementById('cn').onclick=close;document.getElementById('sv').onclick=save;
  var d=document.getElementById('dl');if(d)d.onclick=del;
@@ -139,9 +156,14 @@ function pick(ev){
  files.reduce(function(ch,f){return ch.then(function(){return shrink(f)}).then(function(d){if(d&&photos.length<3){photos.push(d);drawThumbs()}})},Promise.resolve());
 }
 function v(id){return document.getElementById(id).value.trim()}
+function drawPieces(){
+ var h='';
+ pieces.forEach(function(p,i){h+='<div class="row pr"><select data-k="type" data-i="'+i+'" aria-label="Piece type">'+TYPES.map(function(t){return '<option'+(p.type===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select><input data-k="no" data-i="'+i+'" value="'+esc(p.no).replace(/"/g,'&quot;')+'" placeholder="Number, like 24" aria-label="Piece number"><button type="button" class="ghost" data-x="'+i+'">Remove</button></div>'});
+ document.getElementById('pcs').innerHTML=h;document.getElementById('addp').hidden=pieces.length>=6;
+}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 async function save(){
- var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:v('ct'),bag:v('bg'),tOut:v('to'),tHome:v('th'),wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos,share:{on:shareOn,f:shareF}};
+ var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:v('ct'),nooir:pieces.map(function(p){return{type:p.type,no:p.no.trim()}}),tOut:mode==='past'?'':v('to'),tHome:mode==='past'?'':v('th'),mode:mode,range:mode==='past'?rng:'',sky:sky,wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos,share:{on:shareOn,f:shareF}};
  var b=document.getElementById('sv'),m=document.getElementById('msg');b.disabled=true;m.textContent='Saving…';
  if(shareOn&&!username){
   var un=v('un');
@@ -163,8 +185,8 @@ function mon(m){try{return new Date(m+'-15T12:00:00').toLocaleDateString(undefin
 async function syncPublic(e){
  if(!e.share||!e.share.on||!username)return sb.from('public_outfits').delete().eq('id',e.id);
  var f=e.share.f,d={};
- if(f.photos)d.photos=e.photos;if(f.bag&&e.bag)d.bag=e.bag;if(f.month)d.month=e.date.slice(0,7);
- if(f.temps){d.tOut=e.tOut;d.tHome=e.tHome}if(f.wind)d.wind=e.wind;if(f.felt)d.felt=e.felt;
+ if(f.photos)d.photos=e.photos;if(f.nooir&&nz(e).length)d.nooir=nz(e);if(f.month)d.month=e.date.slice(0,7);
+ if(f.temps){d.tOut=e.tOut;d.tHome=e.tHome;d.range=e.range}if(f.wind){d.wind=e.wind;d.sky=e.sky}if(f.felt)d.felt=e.felt;
  if(f.comfy){d.comfy=e.comfy;d.hours=e.hours;d.unit=e.unit}if(f.notes){d.what=e.what;d.notes=e.notes}
  return sb.from('public_outfits').upsert({id:e.id,username:username,place:(f.place&&e.city)?e.city:'',data:d});
 }
@@ -180,9 +202,12 @@ async function loadComm(){
   var d=o.data||{},ph=(d.photos||[]).filter(safeImg).slice(0,3),t=[];
   h+='<div class="pc"><div class="meta">@'+esc(o.username)+(o.place?' · '+esc(o.place):'')+(d.month?' · '+esc(mon(d.month)):'')+'</div>';
   if(ph.length)h+='<div class="ph3">'+ph.map(function(p){return '<img alt="Outfit photo" src="'+p+'">'}).join('')+'</div>';
-  if(d.tOut)t.push(d.tOut+'°'+(d.tHome?' → '+d.tHome+'°':''));if(d.wind)t.push(d.wind);
+  if(d.tOut)t.push(d.tOut+'°'+(d.tHome?' → '+d.tHome+'°':''));else if(RANGES.indexOf(d.range)>-1)t.push('In the '+d.range);if(d.wind)t.push(d.wind);if(SKIES.indexOf(d.sky)>-1)t.push(d.sky);
   if(t.length)h+='<div class="meta">'+esc(t.join(' · '))+'</div>';
-  ['felt','comfy','bag'].forEach(function(k){if(d[k])h+='<span class="chip">'+esc(d[k])+'</span>'});
+  ['felt','comfy'].forEach(function(k){if(d[k])h+='<span class="chip">'+esc(d[k])+'</span>'});
+  var np=nz(d).filter(function(p){return p&&TYPES.indexOf(p.type)>-1}).slice(0,6);
+  np.forEach(function(p){h+='<span class="chip">'+esc(pcLabel(p))+'</span>'});
+  if(np.length>1)h+='<div class="meta">Stacking '+np.length+' House of Nooir pieces</div>';
   if(d.hours)h+='<div class="meta">Comfortable for '+esc(d.hours)+' '+(d.unit==='days'?'days':'hrs')+'</div>';
   if(d.what)h+='<p>'+esc(d.what)+'</p>';if(d.notes)h+='<p>'+esc(d.notes)+'</p>';
   h+='<button type="button" class="ghost" data-r="'+encodeURIComponent(o.id)+'">Report</button></div>';
