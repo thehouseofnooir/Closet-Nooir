@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#F6F1E8;--card:#FCFAF6;--ink:#17110E;--mute:#6B5F55;--acc:#17110E;--on:#FBF6EE;--line:#17110E;--soft:#E3D9CA;--stripe:rgba(120,92,50,.06);--gold:#B08D57;--burg:#6E1F2E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120E0C;--card:#1C1613;--ink:#F4ECE0;--mute:#B1A598;--acc:#F4ECE0;--on:#120E0C;--line:#F4ECE0;--soft:#3A2F29;--stripe:rgba(210,170,110,.06);--gold:#C6A46C;--burg:#C9707F;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#120E0C;--card:#1C1613;--ink:#F4ECE0;--mute:#B1A598;--acc:#F4ECE0;--on:#120E0C;--line:#F4ECE0;--soft:#3A2F29;--stripe:rgba(210,170,110,.06);--gold:#C6A46C;--burg:#C9707F;color-scheme:dark}
+:root{--bg:#140F0C;--card:#1E1713;--ink:#F4ECE0;--mute:#B7AA9B;--acc:#F4ECE0;--on:#140F0C;--line:#F4ECE0;--soft:#3A2E27;--stripe:rgba(210,170,110,.07);--gold:#C6A46C;--burg:#8E2C40;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="light"]{--bg:#F6F1E8;--card:#FCFAF6;--ink:#17110E;--mute:#6B5F55;--acc:#17110E;--on:#FBF6EE;--line:#17110E;--soft:#E3D9CA;--stripe:rgba(120,92,50,.06);--gold:#B08D57;--burg:#6E1F2E;color-scheme:light;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 0,rgba(176,141,87,.15),transparent 65%),repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);background-attachment:fixed;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:104px;min-height:100vh}
@@ -27,7 +27,7 @@ button{cursor:pointer;border:1px solid var(--ink);border-radius:0;padding:13px 1
 button.ghost{background:transparent;color:var(--ink)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.entry:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));padding:17px 30px;font-size:15px;box-shadow:0 0 0 4px var(--bg)}
-.entry{display:flex;gap:14px;background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px;margin:18px 4px 18px 0;cursor:pointer}
+.entry{display:flex;gap:14px;background:var(--card);border:1px solid var(--gold);box-shadow:4px 4px 0 var(--burg);padding:10px;margin:18px 4px 18px 0;cursor:pointer}
 .entry img,.noimg{width:96px;height:128px;object-fit:cover;flex:none;background:var(--soft);filter:grayscale(.15)}
 .entry h2{font-size:25px}
 .meta{color:var(--mute);font-size:15px}
@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 .note{border:1px solid var(--ink);padding:10px 14px;margin:14px 0;background:var(--card)}.note p{margin:0}.note button{margin-top:8px}
 .tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
-.pc{background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
+.pc{background:var(--card);border:1px solid var(--gold);box-shadow:4px 4px 0 var(--burg);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
 .sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
 .pr{margin-top:8px;align-items:stretch}.pr select{flex:1.1}.pr button{flex:.7;padding:8px;font-size:12px}
 .lnk{background:none;border:0;padding:0;text-transform:none;letter-spacing:0;font-size:inherit;font-weight:600;color:var(--ink);text-decoration:underline}
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ban{width:100%;height:110px;object-fit:cover;display:block;border:1px solid var(--ink);margin-top:12px}.ban0{background:var(--soft)}
 .phd{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
 .pc h2{font-size:30px}
-.eyebrow{color:var(--burg)}
+.eyebrow{color:var(--gold)}
 .love{border:1px solid var(--gold);background:var(--card);padding:16px 20px;margin:16px 0;text-align:center}.love p{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;line-height:1.35;margin:8px 0}.love .sig{font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin:0}
 .quote{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.4;color:var(--mute);margin:34px 10px 10px}
 </style></head>
@@ -76,7 +76,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="fol" hidden><div id="flist"></div></div>
 <div id="prof" hidden></div>
 <p class="quote">“As long as you look in the mirror and you like what you see, to F with everyone else.”</p>
-<p style="text-align:center"><button class="ghost" id="mp">My profile</button> <button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="so">Sign out</button></p>
+<p style="text-align:center"><button class="ghost" id="mp">My profile</button> <button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="thm">Light mode</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
 <div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
@@ -217,7 +217,7 @@ function tab(v){
 }
 function badge(n){
  if(n===null||n===undefined||n>100)return'';
- if(n===0)return'<span class="bdg b0">✓ House of Nooir</span>';
+ if(n===0)return'<span class="bdg b0">✓ House of Nooir · No. 0</span>';
  return'<span class="bdg '+(n<=3?'b3':n<=5?'b5':n<=10?'b10':'b100')+'">'+(n<=10?'★ ':'')+'Club Nooir No. '+n+'</span>';
 }
 async function clubMap(rows){
@@ -247,9 +247,9 @@ async function loadComm(){
  if(q)r=r.ilike('place','%'+q.replace(/[%_,()]/g,' ')+'%');
  var x=await r;
  if(x.error){box.innerHTML='<div class="empty">Could not load: '+esc(x.error.message)+'</div>';return}
- var cl=await sb.from('profiles').select('username,club_no').not('club_no','is',null).lte('club_no',10).order('club_no');
- var rows=x.data||[],m=await clubMap(rows),top='',cards='',ic=cl.data||[];
- if(ic.length&&!q)top='<div class="note"><p><b>Inner Circle</b></p><p>'+ic.map(function(p){return '<button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+badge(p.club_no)}).join(' ')+'</p></div>';
+ var cl=await sb.from('profiles').select('username,club_no').not('club_no','is',null).lte('club_no',4);
+ var rows=x.data||[],m=await clubMap(rows),top='',cards='',ic=(cl.data||[]).slice().sort(function(a,b){return (a.club_no===0?999:a.club_no)-(b.club_no===0?999:b.club_no)});
+ if(ic.length&&!q)top='<div class="note"><p><b>Club Nooir</b></p><p>'+ic.map(function(p){return '<button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+badge(p.club_no)}).join(' ')+'</p></div>';
  rows.forEach(function(o){cards+=cardHtml(o,m)});
  box.innerHTML=top+(cards||'<div class="empty">'+(q?'No shared outfits for that place yet.':'Nothing shared yet. Choose “Share with community” when you save an outfit.')+'</div>');
 }
@@ -441,6 +441,10 @@ document.getElementById('so').onclick=async function(){await sb.auth.signOut();i
 document.getElementById('tm').onclick=function(){tab('mine')};document.getElementById('tc').onclick=function(){tab('comm')};document.getElementById('tfo').onclick=function(){tab('fol')};
 document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
 document.getElementById('clist').onclick=cardClick;document.getElementById('flist').onclick=cardClick;
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('thm');if(b)b.textContent=t==='dark'?'Light mode':'Dark mode'}
+var theme='dark';try{theme=localStorage.getItem('noir-theme')||'dark'}catch(e){}
+applyTheme(theme);
+document.getElementById('thm').onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme(theme);try{localStorage.setItem('noir-theme',theme)}catch(e){}};
 document.getElementById('cset').onclick=function(){openSettings(false)};
 document.getElementById('qf').oninput=function(ev){if(ev.target.id==='qc'){dr.nick=ev.target.value.trim();paintQ()}};
 document.getElementById('qf').onclick=async function(ev){
