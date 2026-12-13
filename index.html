@@ -5,17 +5,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#F5F5F5;--card:#fff;--ink:#0A0A0A;--mute:#5E5E5E;--acc:#0A0A0A;--on:#fff;--line:#0A0A0A;--soft:#DADADA;--stripe:rgba(0,0,0,.045);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0A0A;--card:#151515;--ink:#F5F5F5;--mute:#A3A3A3;--acc:#F5F5F5;--on:#0A0A0A;--line:#F5F5F5;--soft:#333;--stripe:rgba(255,255,255,.05);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0A0A0A;--card:#151515;--ink:#F5F5F5;--mute:#A3A3A3;--acc:#F5F5F5;--on:#0A0A0A;--line:#F5F5F5;--soft:#333;--stripe:rgba(255,255,255,.05);color-scheme:dark}
+:root{--bg:#F6F1E8;--card:#FCFAF6;--ink:#17110E;--mute:#6B5F55;--acc:#17110E;--on:#FBF6EE;--line:#17110E;--soft:#E3D9CA;--stripe:rgba(120,92,50,.06);--gold:#B08D57;--burg:#6E1F2E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120E0C;--card:#1C1613;--ink:#F4ECE0;--mute:#B1A598;--acc:#F4ECE0;--on:#120E0C;--line:#F4ECE0;--soft:#3A2F29;--stripe:rgba(210,170,110,.06);--gold:#C6A46C;--burg:#C9707F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120E0C;--card:#1C1613;--ink:#F4ECE0;--mute:#B1A598;--acc:#F4ECE0;--on:#120E0C;--line:#F4ECE0;--soft:#3A2F29;--stripe:rgba(210,170,110,.06);--gold:#C6A46C;--burg:#C9707F;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 0,rgba(128,128,128,.18),transparent 65%),repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);background-attachment:fixed;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:104px;min-height:100vh}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 0,rgba(176,141,87,.15),transparent 65%),repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);background-attachment:fixed;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:104px;min-height:100vh}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
 header{max-width:640px;margin:auto;padding:30px 18px 18px;text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 h1{font-size:58px;line-height:1;margin:8px 0 14px;letter-spacing:.01em}
-header p{margin:0;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+header p{margin:0;padding:10px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 main{max-width:640px;margin:auto;padding:6px 18px}
 .filters{display:flex;gap:8px;margin:14px 0}
 input,select,textarea,button{font:inherit;color:inherit}
@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .empty{text-align:center;color:var(--mute);padding:40px 10px;border:1px dashed var(--ink);margin-top:18px}
 .sheet{position:fixed;inset:0;background-color:var(--bg);background-image:repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 40px;z-index:5}
 .sheet>div{max-width:640px;margin:auto}
-.sheet h2{font-size:38px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.sheet h2{font-size:38px;border-bottom:1px solid var(--gold);padding-bottom:8px}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts button{background:var(--card);color:var(--ink)}
@@ -55,12 +55,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ban{width:100%;height:110px;object-fit:cover;display:block;border:1px solid var(--ink);margin-top:12px}.ban0{background:var(--soft)}
 .phd{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
 .pc h2{font-size:30px}
+.eyebrow{color:var(--burg)}
+.love{border:1px solid var(--gold);background:var(--card);padding:16px 20px;margin:16px 0;text-align:center}.love p{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;line-height:1.35;margin:8px 0}.love .sig{font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin:0}
+.quote{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.4;color:var(--mute);margin:34px 10px 10px}
 </style></head>
 <body>
 <header><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
 <main>
 <div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button></div>
 <div id="mine">
+<div id="ln" class="love" hidden></div>
 <div class="filters">
 <input id="q" name="closet-search" type="search" autocomplete="off" placeholder="Search city, bag, notes" aria-label="Search">
 <select id="tf" aria-label="Temperature filter"><option value="">Any temp</option><option value="0-39">Under 40°</option><option value="40-54">40–54°</option><option value="55-69">55–69°</option><option value="70-200">70° and up</option></select>
@@ -71,16 +75,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="comm" hidden><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
 <div id="fol" hidden><div id="flist"></div></div>
 <div id="prof" hidden></div>
-<p style="text-align:center"><button class="ghost" id="mp">My profile</button> <button class="ghost" id="so">Sign out</button></p>
+<p class="quote">“As long as you look in the mirror and you like what you see, to F with everyone else.”</p>
+<p style="text-align:center"><button class="ghost" id="mp">My profile</button> <button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
 <div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
 <div class="sheet" id="nm" hidden><div><h2>Pick your username</h2><p class="hint">This is the only name other people see. Your email is never shown.</p><input id="nu" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint" id="nmsg" role="status"></p><button type="button" id="nb">Continue</button></div></div>
+<div class="sheet" id="qs" hidden><div id="qf"></div></div>
 <div class="sheet" id="sheet" hidden><div id="form"></div></div>
 <script>
-var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='';
+var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='',styles=[],prefs={},prefsOk=true,dr={};
 var RANGES=['30s or colder','40s','50s','60s','70s','80s','90s or hotter'],SKIES=['Sunny','Cloudy','Rainy','Snowy'];
 function rmid(r){var i=RANGES.indexOf(r);return i<0?null:35+i*10}
+var NICKS=['King','Queen','Royalty','Bestie'],MATTERS=['Comfort','Appearance','Self-expression'],AESTH=['Classic','Minimal','Romantic','Edgy','Bohemian','Streetwear','Preppy','Vintage','Avant-garde','Cozy','Elegant','Sporty'],VOICES=['Warm','Playful','Calm'],FREQS=['Daily','Weekly','Monthly','Milestones only'];
+function styleList(){var l=AESTH.slice();(prefs.aesth||[]).concat(styles).forEach(function(x){if(l.indexOf(x)<0)l.push(x)});return l}
 var TYPES=['Bag','Top','Dress','Skirt','Pants','Jacket','Accessory','Other'];
 function nz(e){if(e.nooir)return e.nooir;if(!e.bag)return[];var t=String(e.bag),m=t.match(/\d+/g),ty=/dress/i.test(t)?'Dress':/skirt/i.test(t)?'Skirt':/pants|trouser/i.test(t)?'Pants':/jacket|coat/i.test(t)?'Jacket':/top|shirt|blouse/i.test(t)?'Top':'Bag';return m?m.map(function(n){return{type:ty,no:n}}):[{type:ty,no:''}]}
 function pcLabel(p){var n=String(p.no||'').trim().replace(/^no\.?\s*/i,'').replace(/^#/,'');return p.type+(n?' #'+n:'')}
@@ -103,14 +111,14 @@ function render(){
   var temps=e.tOut!==''?e.tOut+'°'+(e.tHome!==''?' → '+e.tHome+'°':''):(e.range?'In the '+e.range:'');
   h+='<div class="entry" tabindex="0" role="button" data-id="'+e.id+'">'+(e.photos&&e.photos[0]?'<img alt="Outfit photo" src="'+e.photos[0]+'">':'<div class="noimg"></div>')+
   '<div><h2>'+esc(fmt(e.date))+'</h2><div class="meta">'+esc([e.city,temps,e.wind,e.sky].filter(Boolean).join(' · '))+'</div>'+
-  (e.photos&&e.photos.length>1?'<span class="chip">'+e.photos.length+' photos</span>':'')+(e.felt?'<span class="chip">'+esc(e.felt)+'</span>':'')+(e.comfy?'<span class="chip">'+esc(e.comfy)+'</span>':'')+(e.comp?'<span class="chip">Got compliments</span>':'')+nz(e).map(function(p){return '<span class="chip">'+esc(pcLabel(p))+'</span>'}).join('')+(nz(e).length>1?'<div class="meta">Stacking '+nz(e).length+' House of Nooir pieces</div>':'')+
+  (e.photos&&e.photos.length>1?'<span class="chip">'+e.photos.length+' photos</span>':'')+(e.felt?'<span class="chip">'+esc(e.felt)+'</span>':'')+(e.comfy?'<span class="chip">'+esc(e.comfy)+'</span>':'')+(e.comp?'<span class="chip">Got compliments</span>':'')+nz(e).map(function(p){return '<span class="chip">'+esc(pcLabel(p))+'</span>'}).join('')+(nz(e).length>1?'<div class="meta">Stacking '+nz(e).length+' House of Nooir pieces</div>':'')+(e.styles&&e.styles.length?'<div class="meta">'+esc(e.styles.join(' · '))+'</div>':'')+
   (e.hours!==''?'<div class="meta">Comfortable for '+esc(e.hours)+' '+(e.unit==='days'?(+e.hours===1?'day':'days'):(+e.hours===1?'hr':'hrs'))+'</div>':'')+'</div></div>'});
  document.getElementById('list').innerHTML=h||'<div class="empty">'+(items.length?'No outfits match that search.':'No outfits yet. Tap “New outfit” and take a photo before you head out.')+'</div>';
 }
 function openForm(id){
  cur=items.filter(function(e){return e.id===id})[0]||null;delArmed=false;
  var e=cur||{date:today(),city:'',bag:'',tOut:'',tHome:'',wind:'',felt:'',hours:'',what:'',comp:false,notes:'',future:'',photo:''};
- photos=(e.photos||[]).slice();pieces=nz(e).map(function(p){return{type:p.type,no:String(p.no||'')}});felt=e.felt;comfy=e.comfy||'';mode=e.mode||'today';rng=e.range||'';sky=e.sky||'';shareOn=!!(e.share&&e.share.on);shareF=e.share&&e.share.f?Object.assign({},e.share.f):Object.assign({},SHARE_ON);if(shareF.nooir===undefined)shareF.nooir=shareF.bag!==undefined?shareF.bag:1;
+ photos=(e.photos||[]).slice();pieces=nz(e).map(function(p){return{type:p.type,no:String(p.no||'')}});felt=e.felt;comfy=e.comfy||'';mode=e.mode||'today';rng=e.range||'';sky=e.sky||'';styles=(e.styles||[]).slice();shareOn=!!(e.share&&e.share.on);shareF=e.share&&e.share.f?Object.assign({},e.share.f):Object.assign({},SHARE_ON);if(shareF.nooir===undefined)shareF.nooir=shareF.bag!==undefined?shareF.bag:1;
  var f=document.getElementById('form');
  f.innerHTML='<h2>'+(cur?'Edit outfit':'New outfit')+'</h2>'+
  '<div class="opts" id="md" style="margin-top:12px"><button type="button">Today</button><button type="button">Looking back</button></div>'+
@@ -128,6 +136,7 @@ function openForm(id){
  '<label><input id="cp" type="checkbox" style="width:auto" '+(e.comp?'checked':'')+'> I got compliments</label>'+
  '<label for="nt">Notes</label><textarea id="nt">'+esc(e.notes)+'</textarea>'+
  '<label for="fu">Note to future me</label><p class="hint">What do you want to remember the next time this weather comes around?</p><textarea id="fu">'+esc(e.future)+'</textarea>'+
+ '<label>Style</label><p class="hint">Optional. Tap any that fit this outfit.</p><div class="opts" id="stl">'+styleList().map(function(x){return '<button type="button" class="'+(styles.indexOf(x)>-1?'on':'')+'">'+esc(x)+'</button>'}).join('')+'</div>'+
  '<label>Who can see this outfit?</label><div class="opts" id="sh"><button type="button" class="'+(shareOn?'':'on')+'">Just me</button><button type="button" class="'+(shareOn?'on':'')+'">Share with community</button></div>'+
  '<div id="shbox" class="sharebox"'+(shareOn?'':' hidden')+'><p class="hint">Choose exactly what others can see. Your email is never shown, and your note to future me is never shared.</p>'+
  (username?'<p class="hint">Sharing as <b>@'+esc(username)+'</b></p>':'<label for="un">Pick a public username</label><input id="un" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint">This is the only name others will see.</p>')+
@@ -146,6 +155,7 @@ function openForm(id){
  document.getElementById('addp').onclick=function(){pieces.push({type:'Bag',no:''});drawPieces()};
  document.getElementById('pcs').oninput=function(ev){var k=ev.target.getAttribute('data-k'),i=+ev.target.getAttribute('data-i');if(k&&pieces[i])pieces[i][k]=ev.target.value};
  document.getElementById('pcs').onclick=function(ev){var x=ev.target.getAttribute('data-x');if(x!==null){pieces.splice(+x,1);drawPieces()}};
+ document.getElementById('stl').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var t=b.textContent,i=styles.indexOf(t);if(i<0)styles.push(t);else styles.splice(i,1);b.className=i<0?'on':''};
  document.getElementById('sh').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;shareOn=b.textContent!=='Just me';[].forEach.call(this.children,function(c){c.className=c===b?'on':''});document.getElementById('shbox').hidden=!shareOn};
  document.getElementById('shbox').onchange=function(ev){var f=ev.target.getAttribute('data-f');if(f)shareF[f]=ev.target.checked?1:0};
  document.getElementById('cn').onclick=close;document.getElementById('sv').onclick=save;
@@ -172,7 +182,7 @@ function drawPieces(){
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 async function save(){
- var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:v('ct'),nooir:pieces.map(function(p){return{type:p.type,no:p.no.trim()}}),tOut:mode==='past'?'':v('to'),tHome:mode==='past'?'':v('th'),mode:mode,range:mode==='past'?rng:'',sky:sky,wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos,share:{on:shareOn,f:shareF}};
+ var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:v('ct'),nooir:pieces.map(function(p){return{type:p.type,no:p.no.trim()}}),tOut:mode==='past'?'':v('to'),tHome:mode==='past'?'':v('th'),mode:mode,range:mode==='past'?rng:'',sky:sky,wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos,styles:styles,share:{on:shareOn,f:shareF}};
  var b=document.getElementById('sv'),m=document.getElementById('msg');b.disabled=true;m.textContent='Saving…';
  if(shareOn&&!username){
   var un=v('un');
@@ -185,7 +195,7 @@ async function save(){
  var r=await sb.from('outfits').upsert({id:e.id,data:d});
  if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
  if(cur){items=items.map(function(x){return x.id===e.id?e:x})}else{items.push(e)}
- var pb=await syncPublic(e);render();
+ var pb=await syncPublic(e);render();showLove();
  if(pb&&pb.error){b.disabled=false;m.textContent='Saved to your closet, but sharing failed: '+pb.error.message;return}
  close();
 }
@@ -294,6 +304,95 @@ function cardClick(ev){
  var b=ev.target.closest('button[data-r]');if(!b)return;b.disabled=true;
  sb.from('reports').insert({outfit_id:decodeURIComponent(b.getAttribute('data-r'))}).then(function(r){b.textContent=r.error?'Could not report':'Reported. Thank you.'});
 }
+/*LOVE*/
+var MST={o1:'You logged your very first outfit. This is where your story starts.',o5:'Five outfits in. I’m starting to really see you.',o10:'Ten outfits. Patterns are showing up and I’m paying attention.',o25:'Twenty-five outfits. Look at the record you’re building of yourself.',o50:'Fifty outfits. You know your own style better than you did when we started.',o100:'One hundred outfits. A whole wardrobe’s worth of you, saved.',stack1:'You stacked more than one House of Nooir piece in a single outfit. That takes confidence.',great10:'You’ve felt great in ten outfits now. You’re getting dressed for yourself, and it shows.'};
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function periodKey(f){
+ var d=new Date(),y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate();
+ if(f==='Daily')return y+'-'+mo+'-'+da;
+ if(f==='Monthly')return y+'-'+mo;
+ var t=new Date(Date.UTC(y,d.getMonth(),da)),dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);
+ var ys=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+Math.ceil(((t-ys)/86400000+1)/7);
+}
+function observe(){
+ var L=items.slice().sort(function(a,b){return b.date.localeCompare(a.date)}),out=[];
+ if(!L.length)return out;
+ var rec=L.slice(0,10),rg=rec.filter(function(e){return e.felt==='Felt great'}).length;
+ if(rec.length>=3&&rg>=Math.ceil(rec.length/2))out.push({t:'You felt great in '+rg+' of your last '+rec.length+' outfits. Comfort looks good on you.'});
+ var jr=L.filter(function(e){return e.comfy==='Just right'}).length;
+ if(jr>=3)out.push({t:'“Just right” has come up '+jr+' times. You’re learning exactly what works in each kind of weather.'});
+ var st=L.filter(function(e){return nz(e).length>1})[0];
+ if(st)out.push({t:'You stacked '+nz(st).length+' House of Nooir pieces in one outfit. That takes confidence.'});
+ var cnt={};L.forEach(function(e){nz(e).forEach(function(p){if(p.no){var k=pcLabel(p);cnt[k]=(cnt[k]||0)+1}})});
+ var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];
+ if(top&&cnt[top]>=3)out.push({t:top+' has shown up '+cnt[top]+' times. Some pieces just feel like home.'});
+ var ts=L.map(function(e){return e.tOut===''||e.tOut===undefined?NaN:+e.tOut}).filter(function(x){return !isNaN(x)});
+ if(ts.length>=3){var lo=Math.min.apply(null,ts),hi=Math.max.apply(null,ts);if(hi-lo>=25)out.push({t:'You’ve dressed for everything from '+lo+'° to '+hi+'°. You handle changing weather better every time.'})}
+ (prefs.aesth||[]).forEach(function(a){var c=L.filter(function(e){return(e.styles||[]).indexOf(a)>-1}).length;if(c>=2)out.push({t:'You said you wanted to explore '+a.toLowerCase()+'. You’ve logged '+c+' outfits in that world. Look how far you’ve come.'})});
+ var tag={};L.forEach(function(e){(e.styles||[]).forEach(function(x){tag[x]=(tag[x]||0)+1})});
+ var fav=Object.keys(tag).sort(function(a,b){return tag[b]-tag[a]})[0];
+ if(fav&&tag[fav]>=3)out.push({t:fav+' keeps coming back. That might just be your style speaking.'});
+ var cp=L.filter(function(e){return e.comp}).length;
+ if(cp>=3)out.push({t:'You’ve marked '+cp+' outfits that got compliments. I noticed first.'});
+ return out;
+}
+function compose(t,seed){
+ var nick=prefs.nick||'',vo=prefs.voice||'Warm',end=({Warm:['I love that for you.','I’m so glad to be your closet.'],Playful:['We love to see it.','Okay, we see you.'],Calm:['']})[vo]||[''];
+ if(nick)t=/^You/.test(t)?nick+', y'+t.slice(1):nick+'. '+t;
+ var e=end[hash(seed)%end.length];return e?t+' '+e:t;
+}
+function makeNote(pk){
+ var o=observe(),n=items.length,t;
+ if(!n)t='Welcome. Your closet is ready whenever you are.';
+ else if(o.length)t=o[hash(pk)%o.length].t;
+ else t='You’ve logged '+n+' outfit'+(n>1?'s':'')+'. I’m paying attention, and I like what I see.';
+ return compose(t,pk);
+}
+function milestones(){
+ var out=[],n=items.length;
+ [1,5,10,25,50,100].forEach(function(m){if(n>=m)out.push({k:'o'+m,t:MST['o'+m]})});
+ if(items.some(function(e){return nz(e).length>1}))out.push({k:'stack1',t:MST.stack1});
+ if(items.filter(function(e){return e.felt==='Felt great'}).length>=10)out.push({k:'great10',t:MST.great10});
+ return out;
+}
+/*ENDLOVE*/
+function savePrefs(){return sb.from('closet_prefs').upsert({user_id:user.id,data:prefs})}
+async function showLove(){
+ var el=document.getElementById('ln');
+ if(!prefsOk||!user){el.hidden=true;return}
+ var f=prefs.freq||'Weekly',pk=periodKey(f),note=prefs.note,changed=false;
+ if(f==='Milestones only'){
+  var shown=prefs.shown||[],ms=milestones().filter(function(m){return shown.indexOf(m.k)<0});
+  if(ms.length){var m=ms[ms.length-1];note={ms:true,text:compose(m.t,m.k)};prefs.shown=shown.concat(ms.map(function(x){return x.k}));changed=true}
+  else if(!note||!note.ms)note=null;
+ }else if(!note||note.p!==pk||note.f!==f){note={p:pk,f:f,text:makeNote(pk)};changed=true}
+ if(changed){prefs.note=note;await savePrefs()}
+ if(!note||!note.text){el.hidden=true;return}
+ el.hidden=false;el.innerHTML='<div class="eyebrow">A love note from your closet</div><p>'+esc(note.text)+'</p><p class="sig">Your closet</p>';
+}
+function maybeOnboard(){if(prefsOk&&!prefs.asked)openSettings(true)}
+function paintQ(){
+ var map={qn:function(x){return x==='No nickname'?dr.nick==='':dr.nick===x},qm:function(x){return dr.matters.indexOf(x)>-1},qa:function(x){return dr.aesth.indexOf(x)>-1},qv:function(x){return dr.voice===x},qr:function(x){return dr.freq===x}};
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)[].forEach.call(el.children,function(c){c.className=map[id](c.textContent)?'on':''})});
+}
+function openSettings(first){
+ dr=Object.assign({nick:'',matters:[],aesth:[],goals:'',voice:'Warm',freq:'Weekly'},prefs);
+ dr.matters=(dr.matters||[]).slice();dr.aesth=(dr.aesth||[]).slice();
+ var A=AESTH.concat(dr.aesth.filter(function(x){return AESTH.indexOf(x)<0}));
+ var ch=function(id,l){return '<div class="opts" id="'+id+'">'+l.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')+'</div>'};
+ var custom=dr.nick&&NICKS.indexOf(dr.nick)<0?dr.nick:'';
+ document.getElementById('qf').innerHTML='<h2>Your closet’s voice</h2><p class="hint">Everything here is optional, and you can change it anytime.</p>'+
+ (prefsOk?'':'<p class="hint">Settings need one quick setup step in Supabase before they can be saved.</p>')+
+ '<label>What should your closet call you?</label>'+ch('qn',NICKS.concat(['No nickname']))+'<input id="qc" placeholder="Or type your own" maxlength="20" style="margin-top:8px" value="'+esc(custom).replace(/"/g,'&quot;')+'">'+
+ '<label>What matters most when getting dressed?</label>'+ch('qm',MATTERS)+
+ '<label>Styles you want to explore</label>'+ch('qa',A)+'<div class="row" style="margin-top:8px"><input id="qx" placeholder="Add your own" maxlength="24"><button type="button" class="ghost" id="qxa">Add</button></div>'+
+ '<label for="qg">Your wardrobe goals</label><textarea id="qg" maxlength="300">'+esc(dr.goals||'')+'</textarea>'+
+ '<label>How should your closet talk to you?</label>'+ch('qv',VOICES)+
+ '<label>How often would you like a love note?</label>'+ch('qr',FREQS)+'<p class="hint">Notes only appear on your home page. No pop-ups and no push notifications.</p>'+
+ '<p class="hint" id="qmsg" role="status"></p><div class="bar"><button type="button" class="ghost" id="qk">'+(first?'Skip for now':'Close')+'</button><button type="button" id="qsv">Save</button></div>'+
+ (first?'':'<div class="sharebox" style="margin-top:30px"><label>Delete my account</label><p class="hint">This permanently deletes your closet, photos, shared outfits, and profile.</p><button type="button" class="ghost" id="qdel">Delete my account</button><div id="qdbox" hidden><label for="qdc">Type DELETE to confirm</label><input id="qdc" autocomplete="off"><button type="button" id="qdc2" style="margin-top:8px">Delete everything</button></div></div>');
+ paintQ();document.getElementById('qs').hidden=false;window.scrollTo(0,0);
+}
 async function del(){
  var b=document.getElementById('dl');
  if(!delArmed){delArmed=true;b.textContent='Tap again to delete for good';return}
@@ -316,10 +415,11 @@ async function start(u){
  user=u;document.getElementById('auth').hidden=true;
  var clr=function(){document.getElementById('q').value='';document.getElementById('cq').value='';render()};clr();setTimeout(clr,600);
  var pf=await sb.from('profiles').select('username').eq('user_id',u.id).maybeSingle();username=pf.data?pf.data.username:'';
+ var pq=await sb.from('closet_prefs').select('data').eq('user_id',u.id).maybeSingle();prefsOk=!pq.error;prefs=(pq.data&&pq.data.data)||{};
  var r=await sb.from('outfits').select('id,data');
  items=(r.data||[]).map(function(x){var o=x.data;o.id=x.id;if(!o.photos)o.photos=[];return o});
- render();legacy();
- if(!username)document.getElementById('nm').hidden=false;
+ render();legacy();showLove();
+ if(!username)document.getElementById('nm').hidden=false;else maybeOnboard();
 }
 function legacy(){
  var n=0;try{n=JSON.parse(localStorage.getItem(KEY)||'[]').length}catch(e){}
@@ -337,10 +437,37 @@ async function imp(){
  loc.forEach(function(e){if(!items.some(function(x){return x.id===e.id}))items.push(e)});legacy();render();
 }
 document.getElementById('si').onclick=function(){doAuth(false)};document.getElementById('su').onclick=function(){doAuth(true)};
-document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';tab('mine');render();document.getElementById('auth').hidden=false};
+document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';prefs={};prefsOk=true;document.getElementById('ln').hidden=true;tab('mine');render();document.getElementById('auth').hidden=false};
 document.getElementById('tm').onclick=function(){tab('mine')};document.getElementById('tc').onclick=function(){tab('comm')};document.getElementById('tfo').onclick=function(){tab('fol')};
 document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
 document.getElementById('clist').onclick=cardClick;document.getElementById('flist').onclick=cardClick;
+document.getElementById('cset').onclick=function(){openSettings(false)};
+document.getElementById('qf').oninput=function(ev){if(ev.target.id==='qc'){dr.nick=ev.target.value.trim();paintQ()}};
+document.getElementById('qf').onclick=async function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var g=b.parentNode.id,t=b.textContent,id=b.id,msg=function(x){document.getElementById('qmsg').textContent=x};
+ if(g==='qn'){dr.nick=t==='No nickname'?'':t;document.getElementById('qc').value='';paintQ()}
+ else if(g==='qm'||g==='qa'){var arr=g==='qm'?dr.matters:dr.aesth,i=arr.indexOf(t);if(i<0)arr.push(t);else arr.splice(i,1);paintQ()}
+ else if(g==='qv'){dr.voice=t;paintQ()}
+ else if(g==='qr'){dr.freq=t;paintQ()}
+ else if(id==='qxa'){var x=document.getElementById('qx'),val=x.value.trim();if(val&&dr.aesth.indexOf(val)<0){dr.aesth.push(val);var nb=document.createElement('button');nb.type='button';nb.textContent=val;document.getElementById('qa').appendChild(nb);paintQ()}x.value=''}
+ else if(id==='qk'){if(prefsOk&&!prefs.asked){prefs.asked=true;await savePrefs()}document.getElementById('qs').hidden=true}
+ else if(id==='qsv'){
+  if(!prefsOk){msg('Run the setup step in Supabase first, then try again.');return}
+  b.disabled=true;dr.goals=document.getElementById('qg').value.trim();
+  prefs=Object.assign({},prefs,dr,{asked:true,note:null});
+  var r=await savePrefs();
+  if(r.error){b.disabled=false;msg('Could not save: '+r.error.message);return}
+  document.getElementById('qs').hidden=true;showLove();
+ }
+ else if(id==='qdel'){document.getElementById('qdbox').hidden=false;b.hidden=true}
+ else if(id==='qdc2'){
+  if(document.getElementById('qdc').value.trim()!=='DELETE'){msg('Type DELETE exactly to confirm.');return}
+  b.disabled=true;var d=await sb.rpc('delete_my_account');
+  if(d.error){b.disabled=false;msg('Could not delete: '+d.error.message);return}
+  await sb.auth.signOut();location.reload();
+ }
+};
 document.getElementById('mp').onclick=function(){if(username)openProfile(username)};
 document.getElementById('prof').onclick=async function(ev){
  var b=ev.target.closest('button');if(!b)return;
@@ -359,7 +486,7 @@ document.getElementById('nb').onclick=async function(){
  if(pr.error){this.disabled=false;m.textContent=pr.error.code==='23505'?'That username is taken. Try another.':pr.error.message;return}
  username=un;var g=await sb.from('profiles').select('club_no').eq('user_id',user.id).maybeSingle(),n=g.data?g.data.club_no:null;
  document.getElementById('nm').innerHTML='<div><h2>Welcome, @'+esc(un)+'</h2><p>You’re in.'+badge(n)+'</p><button type="button" id="ng">Let’s go</button></div>';
- document.getElementById('ng').onclick=function(){document.getElementById('nm').hidden=true};
+ document.getElementById('ng').onclick=function(){document.getElementById('nm').hidden=true;maybeOnboard()};
 };
 document.getElementById('add').onclick=function(){openForm(null)};
 document.getElementById('list').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))};
