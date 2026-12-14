@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .bar{display:flex;gap:10px;margin-top:24px}.bar>*{flex:1}
 [hidden]{display:none!important}
 .note{border:1px solid var(--ink);padding:10px 14px;margin:14px 0;background:var(--card)}.note p{margin:0}.note button{margin-top:8px}
-.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:14px 0}.tabs button{padding:12px 4px;font-size:12px;letter-spacing:.04em}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
 .pc{background:var(--card);border:1px solid var(--gold);box-shadow:4px 4px 0 var(--burg);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
 .sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
 .pr{margin-top:8px;align-items:stretch}.pr select{flex:1.1}.pr button{flex:.7;padding:8px;font-size:12px}
@@ -60,9 +60,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .quote{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.4;color:var(--mute);margin:34px 10px 10px}
 </style></head>
 <body>
-<header><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
+<header><button class="ghost" id="thm" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;padding:6px 10px;font-size:11px">Light mode</button><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
 <main>
-<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button></div>
+<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button><button type="button" id="mp" class="off">Profile</button></div>
 <div id="mine">
 <div id="ln" class="love" hidden></div>
 <div class="filters">
@@ -75,8 +75,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="comm" hidden><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
 <div id="fol" hidden><div id="flist"></div></div>
 <div id="prof" hidden></div>
-<p class="quote">“As long as you look in the mirror and you like what you see, to F with everyone else.”</p>
-<p style="text-align:center"><button class="ghost" id="mp">My profile</button> <button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="thm">Light mode</button> <button class="ghost" id="so">Sign out</button></p>
+<p class="quote">“As long as you look in the mirror and you’re happy with what you see, to fuck with everyone else.”</p>
+<p style="text-align:center"><button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
 <div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
@@ -212,7 +212,7 @@ async function syncPublic(e){
 var VIEWS=['mine','comm','fol','prof'],curProf='',newBanner=null;
 function tab(v){
  VIEWS.forEach(function(x){document.getElementById(x).hidden=x!==v});
- document.getElementById('tm').className=v==='mine'?'':'off';document.getElementById('tc').className=v==='comm'?'':'off';document.getElementById('tfo').className=v==='fol'?'':'off';
+ document.getElementById('tm').className=v==='mine'?'':'off';document.getElementById('tc').className=v==='comm'?'':'off';document.getElementById('tfo').className=v==='fol'?'':'off';document.getElementById('mp').className=(v==='prof'&&curProf===username)?'':'off';
  if(v==='comm')loadComm();if(v==='fol')loadFol();
 }
 function badge(n){
