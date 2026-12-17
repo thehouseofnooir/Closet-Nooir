@@ -85,7 +85,8 @@ h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600
 <p style="text-align:center"><button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
-<div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
+<div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div><p style="text-align:center;margin-top:16px"><button type="button" class="lnk" id="fp">Forgot password?</button></p></div></div>
+<div class="sheet" id="rs" hidden><div><h2>Set a new password</h2><p class="hint">Choose a password with at least 6 characters.</p><label for="np">New password</label><input id="np" type="password" autocomplete="new-password"><p class="hint" id="rmsg" role="status"></p><button type="button" id="rb">Save new password</button></div></div>
 <div class="sheet" id="nm" hidden><div><h2>Pick your username</h2><p class="hint">This is the only name other people see. Your email is never shown.</p><input id="nu" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint" id="nmsg" role="status"></p><button type="button" id="nb">Continue</button></div></div>
 <div class="sheet" id="csheet" hidden><div id="cform"></div></div>
 <div class="sheet" id="qs" hidden><div id="qf"></div></div>
@@ -101,6 +102,8 @@ function nz(e){if(e.nooir)return e.nooir;if(!e.bag)return[];var t=String(e.bag),
 function pcLabel(p){var n=String(p.no||'').trim().replace(/^no\.?\s*/i,'').replace(/^#/,'');return p.type+(n?' #'+n:'')}
 var SHARE_F=[['photos','Photos'],['nooir','House of Nooir pieces'],['month','Month and year'],['place','City or place'],['temps','Temperatures'],['wind','Wind'],['felt','How it felt'],['comfy','Temperature comfort'],['notes','Notes']];
 var SHARE_ON={photos:1,nooir:1,month:1,temps:1,wind:1,felt:1,comfy:1};
+var recovering=false;
+sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recovering=true;document.getElementById('auth').hidden=true;document.getElementById('rs').hidden=false}});
 var KEY='noir-closet-v1',items=[],cur=null,photos=[],felt='',comfy='',delArmed=false;
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -501,6 +504,7 @@ async function doAuth(up){
  start(r.data.session.user);
 }
 async function start(u){
+ if(recovering)return;
  user=u;document.getElementById('auth').hidden=true;
  var clr=function(){document.getElementById('q').value='';document.getElementById('cq').value='';render()};clr();setTimeout(clr,600);
  var pf=await sb.from('profiles').select('username').eq('user_id',u.id).maybeSingle();username=pf.data?pf.data.username:'';
@@ -527,6 +531,22 @@ async function imp(){
  loc.forEach(function(e){if(!items.some(function(x){return x.id===e.id}))items.push(e)});legacy();render();
 }
 document.getElementById('si').onclick=function(){doAuth(false)};document.getElementById('su').onclick=function(){doAuth(true)};
+document.getElementById('fp').onclick=async function(){
+ var e=v('em');
+ if(!e){amsg('Type your email above, then tap Forgot password.');return}
+ amsg('One moment…');
+ var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+ amsg(r.error?r.error.message:'If that email has an account, a reset link is on its way. Check your spam folder too.');
+};
+document.getElementById('rb').onclick=async function(){
+ var p=document.getElementById('np').value,m=document.getElementById('rmsg');
+ if(p.length<6){m.textContent='Use at least 6 characters.';return}
+ this.disabled=true;m.textContent='Saving…';
+ var r=await sb.auth.updateUser({password:p});
+ if(r.error){this.disabled=false;m.textContent=r.error.message;return}
+ recovering=false;document.getElementById('rs').hidden=true;document.getElementById('np').value='';this.disabled=false;
+ start(r.data.user);
+};
 document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';crafts=[];prefs={};prefsOk=true;document.getElementById('ln').hidden=true;tab('mine');render();document.getElementById('auth').hidden=false};
 document.getElementById('tm').onclick=function(){tab('mine')};document.getElementById('tc').onclick=function(){tab('comm')};document.getElementById('tfo').onclick=function(){tab('fol')};
 document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
