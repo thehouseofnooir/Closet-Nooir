@@ -40,12 +40,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts button{background:var(--card);color:var(--ink)}
 .opts button.on{background:var(--ink);color:var(--on)}
-#thumbs{display:flex;gap:8px;margin-top:8px}.th{flex:1;min-width:0}.th img{width:100%;height:150px;object-fit:cover;border:1px solid var(--ink);display:block}.th button{width:100%;padding:8px;font-size:12px;margin-top:6px}
+#thumbs,#cthumbs{display:flex;gap:8px;margin-top:8px}.th{flex:1;min-width:0}.th img{width:100%;height:150px;object-fit:cover;border:1px solid var(--ink);display:block}.th button{width:100%;padding:8px;font-size:12px;margin-top:6px}
 #prev{width:100%;max-height:380px;object-fit:cover;border:1px solid var(--ink);margin-top:8px}
 .bar{display:flex;gap:10px;margin-top:24px}.bar>*{flex:1}
 [hidden]{display:none!important}
 .note{border:1px solid var(--ink);padding:10px 14px;margin:14px 0;background:var(--card)}.note p{margin:0}.note button{margin-top:8px}
-.tabs{display:flex;gap:6px;margin:14px 0}.tabs button{padding:12px 4px;font-size:12px;letter-spacing:.04em}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:14px 0}.tabs+.tabs{margin-top:-4px}.tabs button{padding:13px 6px;font-size:13px;letter-spacing:.06em}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
 .pc{background:var(--card);border:1px solid var(--gold);box-shadow:4px 4px 0 var(--burg);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
 .sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
 .pr{margin-top:8px;align-items:stretch}.pr select{flex:1.1}.pr button{flex:.7;padding:8px;font-size:12px}
@@ -58,11 +58,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .eyebrow{color:var(--gold)}
 .love{border:1px solid var(--gold);background:var(--card);padding:16px 20px;margin:16px 0;text-align:center}.love p{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;line-height:1.35;margin:8px 0}.love .sig{font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin:0}
 .quote{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.4;color:var(--mute);margin:34px 10px 10px}
+h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;margin:24px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{border:1px solid var(--gold);background:var(--card);padding:12px 6px;text-align:center}.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1.1}.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bar2{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar2 i{display:block;height:10px;background:var(--gold);min-width:4px;flex:none}
+.tq{margin:0 0 12px}.tl{border-left:1px solid var(--gold);margin:8px 0 0 6px;padding-left:14px}.tl p{margin:0 0 12px}
 </style></head>
 <body>
 <header><button class="ghost" id="thm" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;padding:6px 10px;font-size:11px">Light mode</button><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
 <main>
-<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button><button type="button" id="mp" class="off">Profile</button></div>
+<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tcr" class="off">My craft</button></div>
+<div class="tabs"><button type="button" id="mp" class="off">Profile</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button></div>
 <div id="mine">
 <div id="ln" class="love" hidden></div>
 <div class="filters">
@@ -72,6 +77,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="lg" class="note" hidden></div>
 <div id="list"></div>
 </div>
+<div id="craft" hidden><div id="cdash"></div><div id="clist2"></div></div>
 <div id="comm" hidden><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
 <div id="fol" hidden><div id="flist"></div></div>
 <div id="prof" hidden></div>
@@ -81,10 +87,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="fab" id="add">+ New outfit</button>
 <div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div></div></div>
 <div class="sheet" id="nm" hidden><div><h2>Pick your username</h2><p class="hint">This is the only name other people see. Your email is never shown.</p><input id="nu" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint" id="nmsg" role="status"></p><button type="button" id="nb">Continue</button></div></div>
+<div class="sheet" id="csheet" hidden><div id="cform"></div></div>
 <div class="sheet" id="qs" hidden><div id="qf"></div></div>
 <div class="sheet" id="sheet" hidden><div id="form"></div></div>
 <script>
-var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='',styles=[],prefs={},prefsOk=true,dr={};
+var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='',styles=[],prefs={},prefsOk=true,dr={},crafts=[],curTab='mine',cc=null,ctechs=[],cphotos=[],ccat='Bag',cstat='In progress',cdiff=0;
 var RANGES=['30s or colder','40s','50s','60s','70s','80s','90s or hotter'],SKIES=['Sunny','Cloudy','Rainy','Snowy'];
 function rmid(r){var i=RANGES.indexOf(r);return i<0?null:35+i*10}
 var NICKS=['King','Queen','Royalty','Bestie'],MATTERS=['Comfort','Appearance','Self-expression'],AESTH=['Classic','Minimal','Romantic','Edgy','Bohemian','Streetwear','Preppy','Vintage','Avant-garde','Cozy','Elegant','Sporty'],VOICES=['Warm','Playful','Calm'],FREQS=['Daily','Weekly','Monthly','Milestones only'];
@@ -209,11 +216,13 @@ async function syncPublic(e){
  if(f.comfy){d.comfy=e.comfy;d.hours=e.hours;d.unit=e.unit}if(f.notes){d.what=e.what;d.notes=e.notes}
  return sb.from('public_outfits').upsert({id:e.id,username:username,place:(f.place&&e.city)?e.city:'',data:d});
 }
-var VIEWS=['mine','comm','fol','prof'],curProf='',newBanner=null;
+var VIEWS=['mine','craft','comm','fol','prof'],curProf='',newBanner=null;
 function tab(v){
- VIEWS.forEach(function(x){document.getElementById(x).hidden=x!==v});
- document.getElementById('tm').className=v==='mine'?'':'off';document.getElementById('tc').className=v==='comm'?'':'off';document.getElementById('tfo').className=v==='fol'?'':'off';document.getElementById('mp').className=(v==='prof'&&curProf===username)?'':'off';
- if(v==='comm')loadComm();if(v==='fol')loadFol();
+ curTab=v;VIEWS.forEach(function(x){document.getElementById(x).hidden=x!==v});
+ var on=function(id,t){document.getElementById(id).className=t?'':'off'};
+ on('tm',v==='mine');on('tcr',v==='craft');on('tc',v==='comm');on('tfo',v==='fol');on('mp',v==='prof'&&curProf===username);
+ document.getElementById('add').textContent=v==='craft'?'+ New piece':'+ New outfit';
+ if(v==='craft')renderCraft();if(v==='comm')loadComm();if(v==='fol')loadFol();
 }
 function badge(n){
  if(n===null||n===undefined||n>100)return'';
@@ -393,6 +402,86 @@ function openSettings(first){
  (first?'':'<div class="sharebox" style="margin-top:30px"><label>Delete my account</label><p class="hint">This permanently deletes your closet, photos, shared outfits, and profile.</p><button type="button" class="ghost" id="qdel">Delete my account</button><div id="qdbox" hidden><label for="qdc">Type DELETE to confirm</label><input id="qdc" autocomplete="off"><button type="button" id="qdc2" style="margin-top:8px">Delete everything</button></div></div>');
  paintQ();document.getElementById('qs').hidden=false;window.scrollTo(0,0);
 }
+var CATS=['Bag','Dress','Top','Skirt','Pants','Jacket','Alteration','Beading / trim','Pattern drafting','Other'],TECHS=['Hand-beading','Hand-stitching','Machine sewing','Structured lining','Zipper install','Closures & hardware','Pattern drafting','Embroidery','Appliqué','Boning & structure','Piping & binding','Pleating & draping','Tailoring & fitting','Dyeing & finishing'],LEVELS=['Beginner','Easy','Medium','Hard','Expert'];
+function attr(x){return esc(x).replace(/"/g,'&quot;')}
+function paintC(){
+ var map={ccat:function(x){return x===ccat},cst:function(x){return x===cstat},ctq:function(x){return ctechs.indexOf(x)>-1},clv:function(x){return LEVELS.indexOf(x)+1===cdiff}};
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)[].forEach.call(el.children,function(c){c.className=map[id](c.textContent)?'on':''})});
+}
+function drawCThumbs(){
+ var h='';cphotos.forEach(function(p,i){h+='<div class="th"><img alt="Piece photo '+(i+1)+'" src="'+p+'"><button type="button" class="ghost" data-x="'+i+'">Remove</button></div>'});
+ document.getElementById('cthumbs').innerHTML=h;document.getElementById('cph').disabled=cphotos.length>=3;
+}
+function openCraft(id){
+ cc=crafts.filter(function(e){return e.id===id})[0]||null;
+ var e=cc||{name:'',cat:'Bag',date:today(),hours:'',status:'In progress',techs:[],mats:'',diff:0,photos:[],learned:'',next:''};
+ ctechs=(e.techs||[]).slice();cphotos=(e.photos||[]).slice();ccat=e.cat;cstat=e.status;cdiff=e.diff||0;
+ var tl=TECHS.slice();crafts.forEach(function(c){(c.techs||[]).forEach(function(t){if(tl.indexOf(t)<0)tl.push(t)})});ctechs.forEach(function(t){if(tl.indexOf(t)<0)tl.push(t)});
+ var ch=function(id,l){return '<div class="opts" id="'+id+'">'+l.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')+'</div>'};
+ document.getElementById('cform').innerHTML='<h2>'+(cc?'Edit piece':'New piece')+'</h2>'+
+ '<label for="cn">Piece or project name</label><input id="cn" value="'+attr(e.name)+'" placeholder="Bag No. 25, beaded clutch">'+
+ '<label>Category</label>'+ch('ccat',CATS)+
+ '<div class="row"><div><label for="cd">Date</label><input id="cd" type="date" value="'+e.date+'"></div><div><label for="ch">Hours spent</label><input id="ch" type="number" inputmode="decimal" value="'+attr(e.hours)+'"></div></div>'+
+ '<p class="hint">Date you finished, or last worked on it. Edit later to add more hours.</p>'+
+ '<label>Status</label>'+ch('cst',['In progress','Finished'])+
+ '<label>Techniques used</label>'+ch('ctq',tl)+'<div class="row" style="margin-top:8px"><input id="ctx" placeholder="Add your own" maxlength="30"><button type="button" class="ghost" id="ctxa">Add</button></div>'+
+ '<label for="cm">Materials</label><textarea id="cm">'+esc(e.mats)+'</textarea>'+
+ '<label>How hard was it?</label>'+ch('clv',LEVELS)+
+ '<label for="cph">Photos (up to 3)</label><p class="hint">Progress shots or the finished piece.</p><input id="cph" type="file" accept="image/*" multiple><div id="cthumbs"></div>'+
+ '<label for="cl">What I learned</label><textarea id="cl">'+esc(e.learned)+'</textarea>'+
+ '<label for="cx">Next time</label><textarea id="cx">'+esc(e.next)+'</textarea>'+
+ '<p class="hint" id="cmsg" role="status"></p><div class="bar"><button type="button" class="ghost" id="ccn">Close</button><button type="button" id="csv">Save piece</button></div>'+
+ (cc?'<div class="bar"><button type="button" class="ghost" id="cdl">Delete piece</button></div>':'');
+ paintC();drawCThumbs();document.getElementById('csheet').hidden=false;window.scrollTo(0,0);
+}
+async function saveCraft(b){
+ var m=document.getElementById('cmsg'),name=v('cn');
+ if(!name){m.textContent='Give this piece a name.';return}
+ var e={id:cc?cc.id:uid(),kind:'craft',name:name,cat:ccat,date:v('cd')||today(),hours:v('ch'),status:cstat,techs:ctechs.slice(),mats:v('cm'),diff:cdiff,photos:cphotos.slice(),learned:v('cl'),next:v('cx')};
+ b.disabled=true;m.textContent='Saving…';
+ var d=Object.assign({},e);delete d.id;
+ var r=await sb.from('outfits').upsert({id:e.id,data:d});
+ if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
+ if(cc)crafts=crafts.map(function(x){return x.id===e.id?e:x});else crafts.push(e);
+ document.getElementById('csheet').hidden=true;renderCraft();
+}
+async function delCraft(b){
+ if(!b.getAttribute('data-armed')){b.setAttribute('data-armed','1');b.textContent='Tap again to delete for good';return}
+ var r=await sb.from('outfits').delete().eq('id',cc.id);
+ if(r.error){document.getElementById('cmsg').textContent='Could not delete: '+r.error.message;return}
+ crafts=crafts.filter(function(x){return x.id!==cc.id});document.getElementById('csheet').hidden=true;renderCraft();
+}
+function cpick(ev){
+ var files=[].slice.call(ev.target.files).slice(0,3-cphotos.length);ev.target.value='';
+ files.reduce(function(ch,f){return ch.then(function(){return shrink(f)}).then(function(d){if(d&&cphotos.length<3){cphotos.push(d);drawCThumbs()}})},Promise.resolve());
+}
+function renderCraft(){
+ var dash=document.getElementById('cdash'),list=document.getElementById('clist2');
+ var L=crafts.slice().sort(function(a,b){return a.date.localeCompare(b.date)}),H=function(e){return +e.hours||0},rnd=function(n){return Math.round(n*10)/10};
+ if(!L.length){dash.innerHTML='<div class="empty">Log your first piece and your skill growth builds itself here: hours, pieces finished, and every new technique you pick up.</div>';list.innerHTML='';return}
+ var fin=L.filter(function(e){return e.status==='Finished'}),tot=L.reduce(function(s,e){return s+H(e)},0),T={};
+ L.forEach(function(e){(e.techs||[]).forEach(function(t){var o=T[t]||(T[t]={n:0,f:0,first:e.date});o.n++;if(e.status==='Finished')o.f++;if(e.date<o.first)o.first=e.date})});
+ var tn=Object.keys(T).sort(function(a,b){return T[b].n-T[a].n});
+ var h='<div class="stats"><div class="stat"><b>'+rnd(tot)+'</b><span>Hours</span></div><div class="stat"><b>'+fin.length+'</b><span>Finished</span></div><div class="stat"><b>'+tn.length+'</b><span>Techniques</span></div></div>';
+ var M={};L.forEach(function(e){var k=e.date.slice(0,7);M[k]=(M[k]||0)+H(e)});
+ var mk=Object.keys(M).sort().slice(-6),mx=Math.max.apply(null,mk.map(function(k){return M[k]}))||1;
+ h+='<h3>Hours by month</h3>'+mk.map(function(k){return '<div class="bar2"><span style="width:62px;flex:none">'+esc(mon(k))+'</span><i style="width:calc((100% - 120px)*'+(M[k]/mx).toFixed(2)+')"></i><span>'+rnd(M[k])+'</span></div>'}).join('');
+ if(tn.length)h+='<h3>Techniques</h3>'+tn.map(function(t){var o=T[t];return '<p class="tq"><b>'+esc(t)+'</b> <span class="chip">'+(o.f>=3?'Mastered':'Learning')+'</span><br><span class="meta">'+o.n+' piece'+(o.n>1?'s':'')+' · first used '+esc(mon(o.first.slice(0,7)))+'</span></p>'}).join('');
+ var hd=fin.slice().sort(function(a,b){return (b.diff||0)-(a.diff||0)})[0];
+ if(hd&&hd.diff)h+='<p class="meta">Hardest finished piece: <b>'+esc(hd.name)+'</b> ('+LEVELS[hd.diff-1]+')</p>';
+ var ev=[],cum=0,ms=[10,25,50,100,250,500],mi=0;
+ tn.forEach(function(t){ev.push({d:T[t].first,t:'First time using '+t.toLowerCase()+'.'})});
+ L.forEach(function(e){cum+=H(e);while(mi<ms.length&&cum>=ms[mi]){ev.push({d:e.date,t:ms[mi]+' hours of making.'});mi++}});
+ [1,5,10,25].forEach(function(n){if(fin[n-1])ev.push({d:fin[n-1].date,t:n===1?'You finished your first piece: '+fin[0].name+'.':n+' pieces finished.'})});
+ var ex=fin.filter(function(e){return e.diff===5})[0];if(ex)ev.push({d:ex.date,t:'Your first expert-level piece: '+ex.name+'.'});
+ ev.sort(function(a,b){return b.d.localeCompare(a.d)});
+ h+='<h3>Skill growth timeline</h3><div class="tl">'+ev.slice(0,12).map(function(x){return '<p><span class="meta">'+esc(fmt(x.d))+'</span><br>'+esc(x.t)+'</p>'}).join('')+'</div>';
+ dash.innerHTML=h;
+ list.innerHTML='<h3>Your pieces</h3>'+L.slice().reverse().map(function(e){
+  var ph=e.photos&&e.photos[0]&&safeImg(e.photos[0])?'<img alt="Photo of '+attr(e.name)+'" src="'+e.photos[0]+'">':'<div class="noimg"></div>';
+  return '<div class="entry" tabindex="0" role="button" data-id="'+e.id+'">'+ph+'<div><h2>'+esc(e.name)+'</h2><div class="meta">'+esc(e.cat)+' · '+esc(fmt(e.date))+(H(e)?' · '+rnd(H(e))+' hrs':'')+'</div><span class="chip">'+esc(e.status)+'</span>'+(e.diff?'<span class="chip">'+LEVELS[e.diff-1]+'</span>':'')+(e.techs||[]).slice(0,3).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'</div></div>';
+ }).join('');
+}
 async function del(){
  var b=document.getElementById('dl');
  if(!delArmed){delArmed=true;b.textContent='Tap again to delete for good';return}
@@ -417,7 +506,8 @@ async function start(u){
  var pf=await sb.from('profiles').select('username').eq('user_id',u.id).maybeSingle();username=pf.data?pf.data.username:'';
  var pq=await sb.from('closet_prefs').select('data').eq('user_id',u.id).maybeSingle();prefsOk=!pq.error;prefs=(pq.data&&pq.data.data)||{};
  var r=await sb.from('outfits').select('id,data');
- items=(r.data||[]).map(function(x){var o=x.data;o.id=x.id;if(!o.photos)o.photos=[];return o});
+ var all=(r.data||[]).map(function(x){var o=x.data;o.id=x.id;if(!o.photos)o.photos=[];return o});
+ items=all.filter(function(o){return o.kind!=='craft'});crafts=all.filter(function(o){return o.kind==='craft'});
  render();legacy();showLove();
  if(!username)document.getElementById('nm').hidden=false;else maybeOnboard();
 }
@@ -437,7 +527,7 @@ async function imp(){
  loc.forEach(function(e){if(!items.some(function(x){return x.id===e.id}))items.push(e)});legacy();render();
 }
 document.getElementById('si').onclick=function(){doAuth(false)};document.getElementById('su').onclick=function(){doAuth(true)};
-document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';prefs={};prefsOk=true;document.getElementById('ln').hidden=true;tab('mine');render();document.getElementById('auth').hidden=false};
+document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';crafts=[];prefs={};prefsOk=true;document.getElementById('ln').hidden=true;tab('mine');render();document.getElementById('auth').hidden=false};
 document.getElementById('tm').onclick=function(){tab('mine')};document.getElementById('tc').onclick=function(){tab('comm')};document.getElementById('tfo').onclick=function(){tab('fol')};
 document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
 document.getElementById('clist').onclick=cardClick;document.getElementById('flist').onclick=cardClick;
@@ -492,7 +582,23 @@ document.getElementById('nb').onclick=async function(){
  document.getElementById('nm').innerHTML='<div><h2>Welcome, @'+esc(un)+'</h2><p>You’re in.'+badge(n)+'</p><button type="button" id="ng">Let’s go</button></div>';
  document.getElementById('ng').onclick=function(){document.getElementById('nm').hidden=true;maybeOnboard()};
 };
-document.getElementById('add').onclick=function(){openForm(null)};
+document.getElementById('add').onclick=function(){if(curTab==='craft')openCraft(null);else openForm(null)};
+document.getElementById('tcr').onclick=function(){tab('craft')};
+document.getElementById('clist2').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openCraft(d.getAttribute('data-id'))};
+document.getElementById('cform').onchange=function(ev){if(ev.target.id==='cph')cpick(ev)};
+document.getElementById('cform').onclick=async function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var g=b.parentNode.id,t=b.textContent,id=b.id;
+ if(g==='ccat'){ccat=t;paintC()}
+ else if(g==='cst'){cstat=t;paintC()}
+ else if(g==='ctq'){var i=ctechs.indexOf(t);if(i<0)ctechs.push(t);else ctechs.splice(i,1);paintC()}
+ else if(g==='clv'){var k=LEVELS.indexOf(t)+1;cdiff=cdiff===k?0:k;paintC()}
+ else if(id==='ctxa'){var x=document.getElementById('ctx'),val=x.value.trim();if(val&&ctechs.indexOf(val)<0){ctechs.push(val);var nb=document.createElement('button');nb.type='button';nb.textContent=val;document.getElementById('ctq').appendChild(nb);paintC()}x.value=''}
+ else if(id==='ccn'){document.getElementById('csheet').hidden=true}
+ else if(id==='csv'){saveCraft(b)}
+ else if(id==='cdl'){delCraft(b)}
+ else if(b.getAttribute('data-x')!==null){cphotos.splice(+b.getAttribute('data-x'),1);drawCThumbs()}
+};
 document.getElementById('list').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))};
 document.getElementById('list').onkeydown=function(ev){if(ev.key==='Enter'){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))}};
 document.getElementById('q').oninput=render;document.getElementById('tf').onchange=render;
