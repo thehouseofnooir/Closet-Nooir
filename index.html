@@ -3,18 +3,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Closet Nooir</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#F5F5F5;--card:#fff;--ink:#0A0A0A;--mute:#5E5E5E;--acc:#0A0A0A;--on:#fff;--line:#0A0A0A;--soft:#DADADA;--stripe:rgba(0,0,0,.045);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0A0A;--card:#151515;--ink:#F5F5F5;--mute:#A3A3A3;--acc:#F5F5F5;--on:#0A0A0A;--line:#F5F5F5;--soft:#333;--stripe:rgba(255,255,255,.05);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0A0A0A;--card:#151515;--ink:#F5F5F5;--mute:#A3A3A3;--acc:#F5F5F5;--on:#0A0A0A;--line:#F5F5F5;--soft:#333;--stripe:rgba(255,255,255,.05);color-scheme:dark}
+:root{--bg:#140F0C;--card:#1E1713;--ink:#F4ECE0;--mute:#B7AA9B;--acc:#F4ECE0;--on:#140F0C;--line:#F4ECE0;--soft:#3A2E27;--stripe:rgba(210,170,110,.07);--gold:#C6A46C;--burg:#8E2C40;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="light"]{--bg:#F6F1E8;--card:#FCFAF6;--ink:#17110E;--mute:#6B5F55;--acc:#17110E;--on:#FBF6EE;--line:#17110E;--soft:#E3D9CA;--stripe:rgba(120,92,50,.06);--gold:#B08D57;--burg:#6E1F2E;color-scheme:light;}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 0,rgba(128,128,128,.18),transparent 65%),repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);background-attachment:fixed;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:104px;min-height:100vh}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 0,rgba(176,141,87,.15),transparent 65%),repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);background-attachment:fixed;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:104px;min-height:100vh}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
 header{max-width:640px;margin:auto;padding:30px 18px 18px;text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 h1{font-size:58px;line-height:1;margin:8px 0 14px;letter-spacing:.01em}
-header p{margin:0;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+header p{margin:0;padding:10px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 main{max-width:640px;margin:auto;padding:6px 18px}
 .filters{display:flex;gap:8px;margin:14px 0}
 input,select,textarea,button{font:inherit;color:inherit}
@@ -26,7 +27,7 @@ button{cursor:pointer;border:1px solid var(--ink);border-radius:0;padding:13px 1
 button.ghost{background:transparent;color:var(--ink)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.entry:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));padding:17px 30px;font-size:15px;box-shadow:0 0 0 4px var(--bg)}
-.entry{display:flex;gap:14px;background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px;margin:18px 4px 18px 0;cursor:pointer}
+.entry{display:flex;gap:14px;background:var(--card);border:1px solid var(--gold);box-shadow:4px 4px 0 var(--burg);padding:10px;margin:18px 4px 18px 0;cursor:pointer}
 .entry img,.noimg{width:96px;height:128px;object-fit:cover;flex:none;background:var(--soft);filter:grayscale(.15)}
 .entry h2{font-size:25px}
 .meta{color:var(--mute);font-size:15px}
@@ -34,94 +35,155 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .empty{text-align:center;color:var(--mute);padding:40px 10px;border:1px dashed var(--ink);margin-top:18px}
 .sheet{position:fixed;inset:0;background-color:var(--bg);background-image:repeating-linear-gradient(135deg,var(--stripe) 0 1px,transparent 1px 12px);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 40px;z-index:5}
 .sheet>div{max-width:640px;margin:auto}
-.sheet h2{font-size:38px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.sheet h2{font-size:38px;border-bottom:1px solid var(--gold);padding-bottom:8px}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts button{background:var(--card);color:var(--ink)}
 .opts button.on{background:var(--ink);color:var(--on)}
-#thumbs{display:flex;gap:8px;margin-top:8px}.th{flex:1;min-width:0}.th img{width:100%;height:150px;object-fit:cover;border:1px solid var(--ink);display:block}.th button{width:100%;padding:8px;font-size:12px;margin-top:6px}
+#thumbs,#cthumbs{display:flex;gap:8px;margin-top:8px}.th{flex:1;min-width:0}.th img{width:100%;height:150px;object-fit:cover;border:1px solid var(--ink);display:block}.th button{width:100%;padding:8px;font-size:12px;margin-top:6px}
 #prev{width:100%;max-height:380px;object-fit:cover;border:1px solid var(--ink);margin-top:8px}
 .bar{display:flex;gap:10px;margin-top:24px}.bar>*{flex:1}
-#stage{position:relative;max-width:300px;margin:12px auto;aspect-ratio:2/3;background:var(--card);border:8px solid var(--ink)}
-#stage.f-chrome{border:10px ridge #b9bcc6}#stage.f-scallop{border:10px dotted var(--ink)}
-#stage svg{display:block;width:100%;height:100%}
-.st{position:absolute;font-size:30px;line-height:1}
-.pins{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}.pins figure{margin:0;width:58px;background:#fff;color:#000;padding:3px;border:1px solid #000;font-size:9px;text-align:center;overflow:hidden;white-space:nowrap}.pins img{width:100%;height:64px;object-fit:cover;display:block}
-#av .opts button{padding:9px 12px;font-size:12px}
-body{padding-bottom:250px}
-button.link{display:block;margin:-4px 0 0 auto;padding:4px 0;background:none;border:0;color:var(--mute);text-decoration:underline;text-transform:none;font-size:14px;letter-spacing:0}
-#buddy{position:fixed;right:6px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
-#me{pointer-events:auto;background:none;border:0;padding:0;width:80px;height:120px}#me svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 2px var(--ink))}
-#bubble{pointer-events:auto;position:relative;max-width:210px;background:var(--card);border:1px solid var(--ink);border-radius:16px 16px 2px 16px;box-shadow:3px 3px 0 var(--ink);padding:10px 30px 10px 12px;margin:0 28px 4px 0}
-#note{margin:0;font:600 17px/1.3 "Cormorant Garamond",Georgia,serif;overflow-wrap:anywhere}
-#bx{position:absolute;top:0;right:0;background:none;border:0;color:var(--ink);padding:4px 9px;font-size:18px}
 [hidden]{display:none!important}
+.note{border:1px solid var(--ink);padding:10px 14px;margin:14px 0;background:var(--card)}.note p{margin:0}.note button{margin-top:8px}
+.tabs{display:flex;gap:6px;margin:14px 0}.tabs+.tabs{margin-top:-4px}.tabs button{padding:13px 6px;font-size:13px;letter-spacing:.06em}.tabs button{flex:1}.tabs button.off{background:var(--card);color:var(--ink)}
+.pc{background:var(--card);border:1px solid var(--gold);box-shadow:4px 4px 0 var(--burg);padding:12px;margin:18px 4px 18px 0}.pc p{margin:8px 0}.ph3{display:flex;gap:6px;margin:8px 0}.ph3 img{flex:1;min-width:0;height:170px;object-fit:cover;border:1px solid var(--ink)}
+.sharebox{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--card)}.sharebox label{display:flex;gap:10px;align-items:center;margin:8px 0;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.sharebox input[type=checkbox]{width:auto}
+.pr{margin-top:8px;align-items:stretch}.pr select{flex:1.1}.pr button{flex:.7;padding:8px;font-size:12px}
+.lnk{background:none;border:0;padding:0;text-transform:none;letter-spacing:0;font-size:inherit;font-weight:600;color:var(--ink);text-decoration:underline}
+.bdg{display:inline-block;padding:2px 9px;border:1px solid var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:6px;white-space:nowrap}
+.b3,.b0{background:var(--ink);color:var(--on)}.b5,.b0{outline:1px solid var(--ink);outline-offset:2px;margin:3px 3px 3px 9px}
+.ban{width:100%;height:110px;object-fit:cover;display:block;border:1px solid var(--ink);margin-top:12px}.ban0{background:var(--soft)}
+.phd{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.pc h2{font-size:30px}
+.eyebrow{color:var(--gold)}
+.love{border:1px solid var(--gold);background:var(--card);padding:16px 20px;margin:16px 0;text-align:center}.love p{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;line-height:1.35;margin:8px 0}.love .sig{font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin:0}
+.quote{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.4;color:var(--mute);margin:34px 10px 10px}
+h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;margin:24px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{border:1px solid var(--gold);background:var(--card);padding:12px 6px;text-align:center}.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1.1}.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bar2{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar2 i{display:block;height:10px;background:var(--gold);min-width:4px;flex:none}
+.tq{margin:0 0 12px}.tl{border-left:1px solid var(--gold);margin:8px 0 0 6px;padding-left:14px}.tl p{margin:0 0 12px}
+.soc{display:inline-block;margin:0 14px 6px 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--gold);text-decoration:none}.socs{margin:8px 0}
+.guide table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}.guide td,.guide th{border-bottom:1px solid var(--soft);padding:6px 4px;text-align:left;vertical-align:top}.guide th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#yres{margin:12px 0 0;font-size:18px}
+.car{position:relative;margin:10px 0}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:1px solid var(--gold)}
+.car-track::-webkit-scrollbar{display:none}
+.car-track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;scroll-snap-align:center;display:block}
+.car-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;background:rgba(20,15,12,.6);color:#fff;border:1px solid rgba(255,255,255,.45);font-size:22px;line-height:1;letter-spacing:0}
+.car-prev{left:8px}.car-next{right:8px}
+.car-n{position:absolute;top:8px;right:8px;background:rgba(20,15,12,.65);color:#fff;font-size:12px;padding:2px 8px}
+.car-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.car-dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.35;display:block}.car-dots i.on{background:var(--gold);opacity:1}
+@media(hover:none){.car-nav{display:none}}
 </style></head>
 <body>
-<header><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
+<header><button class="ghost" id="thm" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;padding:6px 10px;font-size:11px">Light mode</button><div class="eyebrow">House of Nooir</div><h1>Closet Nooir</h1><p>What you wore · how it felt · what to wear next</p></header>
 <main>
+<div class="tabs"><button type="button" id="tm">My closet</button><button type="button" id="tcr" class="off">My craft</button></div>
+<div class="tabs"><button type="button" id="mp" class="off">Profile</button><button type="button" id="tc" class="off">Community</button><button type="button" id="tfo" class="off">Following</button></div>
+<div id="mine">
+<div id="ln" class="love" hidden></div>
 <div class="filters">
-<input id="q" type="search" placeholder="Search city, bag, notes" aria-label="Search">
+<input id="q" name="closet-search" type="search" autocomplete="off" placeholder="Search city, bag, notes" aria-label="Search">
 <select id="tf" aria-label="Temperature filter"><option value="">Any temp</option><option value="0-39">Under 40°</option><option value="40-54">40–54°</option><option value="55-69">55–69°</option><option value="70-200">70° and up</option></select>
 </div>
-<button type="button" id="dress" class="link">Dress up my avatar</button>
+<div id="lg" class="note" hidden></div>
 <div id="list"></div>
+</div>
+<div id="craft" hidden><div class="tabs" style="margin-top:0"><button type="button" id="tby" class="off">Yardage calculator</button><button type="button" id="tbg" class="off">Stitch &amp; seam guide</button></div><div id="toolbox"></div><div id="cdash"></div><div id="clist2"></div></div>
+<div id="comm" hidden><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
+<div id="fol" hidden><div id="flist"></div></div>
+<div id="prof" hidden></div>
+<p class="quote">“As long as you look in the mirror and you’re happy with what you see, to fuck with everyone else.”</p>
+<div id="foot" style="text-align:center"></div>
+<p style="text-align:center"><button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
 <button class="fab" id="add">+ New outfit</button>
-<div id="buddy"><div id="bubble"><button type="button" id="bx" aria-label="Close note">×</button><p id="note" role="status"></p></div><button type="button" id="me" aria-label="Show my closet’s love note"></button></div>
-<div class="sheet" id="av" hidden><div id="avf"></div></div>
+<div class="sheet" id="auth" hidden><div><h2>Welcome</h2><p class="hint">Sign in to see your closet on every device. New here? Choose Create account.</p><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p class="hint" id="am" role="status"></p><div class="bar"><button type="button" id="si">Sign in</button><button type="button" class="ghost" id="su">Create account</button></div><p style="text-align:center;margin-top:16px"><button type="button" class="lnk" id="fp">Forgot password?</button></p></div></div>
+<div class="sheet" id="rs" hidden><div><h2>Set a new password</h2><p class="hint">Choose a password with at least 6 characters.</p><label for="np">New password</label><input id="np" type="password" autocomplete="new-password"><p class="hint" id="rmsg" role="status"></p><button type="button" id="rb">Save new password</button></div></div>
+<div class="sheet" id="nm" hidden><div><h2>Pick your username</h2><p class="hint">This is the only name other people see. Your email is never shown.</p><input id="nu" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint" id="nmsg" role="status"></p><button type="button" id="nb">Continue</button></div></div>
+<datalist id="cities"></datalist>
+<div class="sheet" id="csheet" hidden><div id="cform"></div></div>
+<div class="sheet" id="qs" hidden><div id="qf"></div></div>
 <div class="sheet" id="sheet" hidden><div id="form"></div></div>
 <script>
+var SB_URL='https://nrflkkhzdjzgqtajpgci.supabase.co',SB_KEY='sb_publishable_1qMKqrLjwAdOlSzZauVT7g_g4UUul4Y',sb=supabase.createClient(SB_URL,SB_KEY),user=null,username='',shareOn=false,shareF={},pieces=[],mode='today',rng='',sky='',styles=[],prefs={},prefsOk=true,dr={},crafts=[],curTab='mine',cc=null,ctechs=[],cphotos=[],ccat='Bag',cstat='In progress',cdiff=0;
+var RANGES=['30s or colder','40s','50s','60s','70s','80s','90s or hotter'],SKIES=['Sunny','Cloudy','Rainy','Snowy'];
+function rmid(r){var i=RANGES.indexOf(r);return i<0?null:35+i*10}
+var NICKS=['King','Queen','Royalty','Bestie'],MATTERS=['Comfort','Appearance','Self-expression'],AESTH=['Classic','Minimal','Romantic','Edgy','Bohemian','Streetwear','Preppy','Vintage','Avant-garde','Cozy','Elegant','Sporty'],VOICES=['Warm','Playful','Calm'],FREQS=['Daily','Weekly','Monthly','Milestones only'];
+function styleList(){var l=AESTH.slice();(prefs.aesth||[]).concat(styles).forEach(function(x){if(l.indexOf(x)<0)l.push(x)});return l}
+var TYPES=['Bag','Top','Dress','Skirt','Pants','Jacket','Accessory','Other'];
+function nz(e){if(e.nooir)return e.nooir;if(!e.bag)return[];var t=String(e.bag),m=t.match(/\d+/g),ty=/dress/i.test(t)?'Dress':/skirt/i.test(t)?'Skirt':/pants|trouser/i.test(t)?'Pants':/jacket|coat/i.test(t)?'Jacket':/top|shirt|blouse/i.test(t)?'Top':'Bag';return m?m.map(function(n){return{type:ty,no:n}}):[{type:ty,no:''}]}
+function pcLabel(p){var n=String(p.no||'').trim().replace(/^no\.?\s*/i,'').replace(/^#/,'');return p.type+(n?' #'+n:'')}
+var SHARE_F=[['photos','Photos'],['nooir','House of Nooir pieces'],['month','Month and year'],['place','City or place'],['temps','Temperatures'],['wind','Wind'],['felt','How it felt'],['comfy','Temperature comfort'],['notes','Notes']];
+var SHARE_ON={photos:1,nooir:1,month:1,temps:1,wind:1,felt:1,comfy:1};
+var recovering=false;
+sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recovering=true;document.getElementById('auth').hidden=true;document.getElementById('rs').hidden=false}});
 var KEY='noir-closet-v1',items=[],cur=null,photos=[],felt='',comfy='',delArmed=false;
-function load(){try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}items.forEach(function(e){if(!e.photos)e.photos=e.photo?[e.photo]:[]})}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(e){return false}}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function fmt(s){try{return new Date(s+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}catch(e){return s}}
 function render(){
- greet();
  var q=document.getElementById('q').value.toLowerCase(),tf=document.getElementById('tf').value,lo=-999,hi=999;
  if(tf){var p=tf.split('-');lo=+p[0];hi=+p[1]}
  var out=items.filter(function(e){
-  var t=(e.city+' '+e.bag+' '+e.notes+' '+e.future+' '+e.what).toLowerCase();
+  var t=(e.city+' '+nz(e).map(pcLabel).join(' ')+' '+e.notes+' '+e.future+' '+e.what).toLowerCase();
   if(q&&t.indexOf(q)<0)return false;
-  if(tf){var n=e.tOut===''?null:+e.tOut;if(n===null||n<lo||n>hi)return false}
+  if(tf){var n=e.tOut!==''?+e.tOut:rmid(e.range);if(n===null||n<lo||n>hi)return false}
   return true}).sort(function(a,b){return b.date.localeCompare(a.date)});
  var h='';
  out.forEach(function(e){
-  var temps=e.tOut!==''?e.tOut+'°'+(e.tHome!==''?' → '+e.tHome+'°':''):'';
+  var temps=e.tOut!==''?e.tOut+'°'+(e.tHome!==''?' → '+e.tHome+'°':''):(e.range?'In the '+e.range:'');
   h+='<div class="entry" tabindex="0" role="button" data-id="'+e.id+'">'+(e.photos&&e.photos[0]?'<img alt="Outfit photo" src="'+e.photos[0]+'">':'<div class="noimg"></div>')+
-  '<div><h2>'+esc(fmt(e.date))+'</h2><div class="meta">'+esc([e.city,temps,e.wind].filter(Boolean).join(' · '))+'</div>'+
-  (e.photos&&e.photos.length>1?'<span class="chip">'+e.photos.length+' photos</span>':'')+(e.felt?'<span class="chip">'+esc(e.felt)+'</span>':'')+(e.comfy?'<span class="chip">'+esc(e.comfy)+'</span>':'')+(e.comp?'<span class="chip">Got compliments</span>':'')+(e.bag?'<span class="chip">'+esc(e.bag)+'</span>':'')+
+  '<div><h2>'+esc(fmt(e.date))+'</h2><div class="meta">'+esc([e.city,temps,e.wind,e.sky].filter(Boolean).join(' · '))+'</div>'+
+  (e.photos&&e.photos.length>1?'<span class="chip">'+e.photos.length+' photos</span>':'')+(e.felt?'<span class="chip">'+esc(e.felt)+'</span>':'')+(e.comfy?'<span class="chip">'+esc(e.comfy)+'</span>':'')+(e.comp?'<span class="chip">Got compliments</span>':'')+nz(e).map(function(p){return '<span class="chip">'+esc(pcLabel(p))+'</span>'}).join('')+(nz(e).length>1?'<div class="meta">Stacking '+nz(e).length+' House of Nooir pieces</div>':'')+(e.styles&&e.styles.length?'<div class="meta">'+esc(e.styles.join(' · '))+'</div>':'')+
   (e.hours!==''?'<div class="meta">Comfortable for '+esc(e.hours)+' '+(e.unit==='days'?(+e.hours===1?'day':'days'):(+e.hours===1?'hr':'hrs'))+'</div>':'')+'</div></div>'});
  document.getElementById('list').innerHTML=h||'<div class="empty">'+(items.length?'No outfits match that search.':'No outfits yet. Tap “New outfit” and take a photo before you head out.')+'</div>';
 }
 function openForm(id){
  cur=items.filter(function(e){return e.id===id})[0]||null;delArmed=false;
  var e=cur||{date:today(),city:'',bag:'',tOut:'',tHome:'',wind:'',felt:'',hours:'',what:'',comp:false,notes:'',future:'',photo:''};
- photos=(e.photos||[]).slice();felt=e.felt;comfy=e.comfy||'';
+ photos=(e.photos||[]).slice();pieces=nz(e).map(function(p){return{type:p.type,no:String(p.no||'')}});felt=e.felt;comfy=e.comfy||'';mode=e.mode||'today';rng=e.range||'';sky=e.sky||'';styles=(e.styles||[]).slice();shareOn=!!(e.share&&e.share.on);shareF=e.share&&e.share.f?Object.assign({},e.share.f):Object.assign({},SHARE_ON);if(shareF.nooir===undefined)shareF.nooir=shareF.bag!==undefined?shareF.bag:1;
  var f=document.getElementById('form');
  f.innerHTML='<h2>'+(cur?'Edit outfit':'New outfit')+'</h2>'+
+ '<div class="opts" id="md" style="margin-top:12px"><button type="button">Today</button><button type="button">Looking back</button></div>'+
  '<label for="ph">Photos (up to 3)</label><input id="ph" type="file" accept="image/*" multiple><p class="hint">Try a full-length shot, a detail shot, and one outside in the weather.</p><div id="thumbs"></div>'+
- '<div class="row"><div><label for="dt">Date</label><input id="dt" type="date" value="'+e.date+'"></div><div><label for="ct">City</label><input id="ct" value="'+esc(e.city).replace(/"/g,'&quot;')+'" placeholder="New York"></div></div>'+
- '<label for="bg">Bag</label><input id="bg" value="'+esc(e.bag).replace(/"/g,'&quot;')+'" placeholder="House of Noir No. 7">'+
- '<div class="row"><div><label for="to">Temp when you left (°F)</label><input id="to" type="number" inputmode="numeric" value="'+e.tOut+'"></div><div><label for="th">Temp when you got home</label><input id="th" type="number" inputmode="numeric" value="'+e.tHome+'"></div></div>'+
+ '<div class="row"><div><label for="dt">Date</label><input id="dt" type="date" value="'+e.date+'"></div><div><label for="ct">City</label><input id="ct" list="cities" autocomplete="off" value="'+esc(e.city).replace(/"/g,'&quot;')+'" placeholder="New York"></div></div>'+
+ '<label>House of Nooir pieces</label><p class="hint">Add each House of Nooir piece you’re wearing, with its number. Every piece is one of one.</p><div id="pcs"></div><button type="button" class="ghost" id="addp" style="margin-top:8px">+ Add a piece</button>'+
+ '<div class="td"><div class="row"><div><label for="to">Temp when you left (°F)</label><input id="to" type="number" inputmode="numeric" value="'+e.tOut+'"></div><div><label for="th">Temp when you got home</label><input id="th" type="number" inputmode="numeric" value="'+e.tHome+'"></div></div></div>'+
+ '<div class="ps"><label>About how warm was it?</label><p class="hint">Go by feel. A rough guess is fine.</p><div class="opts" id="rg">'+RANGES.map(function(x){return '<button type="button" class="'+(rng===x?'on':'')+'">'+x+'</button>'}).join('')+'</div></div>'+
  '<label for="wd">Wind</label><select id="wd"><option value="">Not sure</option>'+['Calm','Breezy','Windy'].map(function(w){return '<option'+(e.wind===w?' selected':'')+'>'+w+'</option>'}).join('')+'</select>'+
+ '<label>Weather</label><div class="opts" id="sk">'+SKIES.map(function(x){return '<button type="button" class="'+(sky===x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
  '<label>How did it feel?</label><div class="opts" id="fl">'+['Felt great','Just okay','Not right'].map(function(x){return '<button type="button" class="'+(felt===x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
  '<label>How was the temperature?</label><div class="opts" id="cf">'+['Too cold','A bit cold','Just right','A bit warm','Too hot'].map(function(x){return '<button type="button" class="'+(comfy===x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+
- '<label for="hr">How long did it stay comfortable?</label><div class="row"><input id="hr" type="number" inputmode="decimal" value="'+e.hours+'"><select id="hu"><option'+(e.unit!=='days'?' selected':'')+'>hours</option><option'+(e.unit==='days'?' selected':'')+'>days</option></select></div><p class="hint">Some outfits work all week. Choose days if that’s the case.</p>'+
- '<label for="wh">What changed during the day?</label><p class="hint">Example: felt good until the sun went down, then the wind got to me.</p><textarea id="wh">'+esc(e.what)+'</textarea>'+
- '<label><input id="cr" type="checkbox" style="width:auto" '+(e.craft?'checked':'')+'> I made this (craft)</label>'+
+ '<div class="td"><label for="hr">How long did it stay comfortable?</label><div class="row"><input id="hr" type="number" inputmode="decimal" value="'+e.hours+'"><select id="hu"><option'+(e.unit!=='days'?' selected':'')+'>hours</option><option'+(e.unit==='days'?' selected':'')+'>days</option></select></div><p class="hint">Some outfits work all week. Choose days if that’s the case.</p></div>'+
+ '<div class="td"><label for="wh">What changed during the day?</label><p class="hint">Example: felt good until the sun went down, then the wind got to me.</p><textarea id="wh">'+esc(e.what)+'</textarea></div>'+
  '<label><input id="cp" type="checkbox" style="width:auto" '+(e.comp?'checked':'')+'> I got compliments</label>'+
  '<label for="nt">Notes</label><textarea id="nt">'+esc(e.notes)+'</textarea>'+
  '<label for="fu">Note to future me</label><p class="hint">What do you want to remember the next time this weather comes around?</p><textarea id="fu">'+esc(e.future)+'</textarea>'+
+ '<label>Style</label><p class="hint">Optional. Tap any that fit this outfit.</p><div class="opts" id="stl">'+styleList().map(function(x){return '<button type="button" class="'+(styles.indexOf(x)>-1?'on':'')+'">'+esc(x)+'</button>'}).join('')+'</div>'+
+ '<label>Who can see this outfit?</label><div class="opts" id="sh"><button type="button" class="'+(shareOn?'':'on')+'">Just me</button><button type="button" class="'+(shareOn?'on':'')+'">Share with community</button></div>'+
+ '<div id="shbox" class="sharebox"'+(shareOn?'':' hidden')+'><p class="hint">Choose exactly what others can see. Your email is never shown, and your note to future me is never shared.</p>'+
+ (username?'<p class="hint">Sharing as <b>@'+esc(username)+'</b></p>':'<label for="un">Pick a public username</label><input id="un" autocomplete="off" placeholder="3-20 letters, numbers, _ or ."><p class="hint">This is the only name others will see.</p>')+
+ SHARE_F.map(function(f){return '<label><input type="checkbox" data-f="'+f[0]+'"'+(shareF[f[0]]?' checked':'')+'> '+f[1]+'</label>'}).join('')+'</div>'+
  '<p class="hint" id="msg" role="status"></p>'+
  '<div class="bar"><button type="button" class="ghost" id="cn">Close</button><button type="button" id="sv">Save outfit</button></div>'+
  (cur?'<div class="bar"><button type="button" class="ghost" id="dl">Delete outfit</button></div>':'');
  document.getElementById('sheet').hidden=false;window.scrollTo(0,0);
  document.getElementById('ph').onchange=pick;document.getElementById('thumbs').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;photos.splice(+b.getAttribute('data-i'),1);drawThumbs()};drawThumbs();
  document.getElementById('fl').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;felt=felt===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===felt?'on':''})};
- document.getElementById('cf').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;comfy=comfy===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===comfy?'on':''})};document.getElementById('cn').onclick=close;document.getElementById('sv').onclick=save;
+ document.getElementById('cf').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;comfy=comfy===b.textContent?'':b.textContent;[].forEach.call(this.children,function(c){c.className=c.textContent===comfy?'on':''})};function setM(m){mode=m;[].forEach.call(document.querySelectorAll('.td'),function(x){x.hidden=m==='past'});[].forEach.call(document.querySelectorAll('.ps'),function(x){x.hidden=m!=='past'});var c=document.getElementById('md').children;c[0].className=m==='past'?'':'on';c[1].className=m==='past'?'on':''}
+ setM(mode);
+ document.getElementById('md').onclick=function(ev){var b=ev.target.closest('button');if(b)setM(b.textContent==='Looking back'?'past':'today')};
+ ['rg','sk'].forEach(function(id){document.getElementById(id).onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var t=b.textContent;if(id==='rg'){rng=rng===t?'':t}else{sky=sky===t?'':t}var cv=id==='rg'?rng:sky;[].forEach.call(this.children,function(c){c.className=c.textContent===cv?'on':''})}});
+ drawPieces();
+ document.getElementById('addp').onclick=function(){pieces.push({type:'Bag',no:''});drawPieces()};
+ document.getElementById('pcs').oninput=function(ev){var k=ev.target.getAttribute('data-k'),i=+ev.target.getAttribute('data-i');if(k&&pieces[i])pieces[i][k]=ev.target.value};
+ document.getElementById('pcs').onclick=function(ev){var x=ev.target.getAttribute('data-x');if(x!==null){pieces.splice(+x,1);drawPieces()}};
+ document.getElementById('stl').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var t=b.textContent,i=styles.indexOf(t);if(i<0)styles.push(t);else styles.splice(i,1);b.className=i<0?'on':''};
+ document.getElementById('ct').onblur=function(){this.value=normCity(this.value)};
+ document.getElementById('sh').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;shareOn=b.textContent!=='Just me';[].forEach.call(this.children,function(c){c.className=c===b?'on':''});document.getElementById('shbox').hidden=!shareOn};
+ document.getElementById('shbox').onchange=function(ev){var f=ev.target.getAttribute('data-f');if(f)shareF[f]=ev.target.checked?1:0};
+ document.getElementById('cn').onclick=close;document.getElementById('sv').onclick=save;
  var d=document.getElementById('dl');if(d)d.onclick=del;
 }
 function close(){document.getElementById('sheet').hidden=true}
@@ -138,101 +200,501 @@ function pick(ev){
  files.reduce(function(ch,f){return ch.then(function(){return shrink(f)}).then(function(d){if(d&&photos.length<3){photos.push(d);drawThumbs()}})},Promise.resolve());
 }
 function v(id){return document.getElementById(id).value.trim()}
-function save(){
- var e={id:cur?cur.id:String(Date.now()),date:v('dt')||today(),city:v('ct'),bag:v('bg'),tOut:v('to'),tHome:v('th'),wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,craft:document.getElementById('cr').checked,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos};
- var old=items.slice();
- if(cur){items=items.map(function(x){return x.id===e.id?e:x})}else{items.push(e)}
- if(!persist()){items=old;document.getElementById('msg').textContent='Not enough space on this device. Try a smaller photo or delete an older outfit.';return}
- close();render();
+function drawPieces(){
+ var h='';
+ pieces.forEach(function(p,i){h+='<div class="row pr"><select data-k="type" data-i="'+i+'" aria-label="Piece type">'+TYPES.map(function(t){return '<option'+(p.type===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select><input data-k="no" data-i="'+i+'" value="'+esc(p.no).replace(/"/g,'&quot;')+'" placeholder="Number, like 24" aria-label="Piece number"><button type="button" class="ghost" data-x="'+i+'">Remove</button></div>'});
+ document.getElementById('pcs').innerHTML=h;document.getElementById('addp').hidden=pieces.length>=6;
 }
-function del(){
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+async function save(){
+ var e={id:cur?cur.id:uid(),date:v('dt')||today(),city:normCity(v('ct')),nooir:pieces.map(function(p){return{type:p.type,no:p.no.trim()}}),tOut:mode==='past'?'':v('to'),tHome:mode==='past'?'':v('th'),mode:mode,range:mode==='past'?rng:'',sky:sky,wind:v('wd'),felt:felt,hours:v('hr'),unit:v('hu'),comfy:comfy,what:v('wh'),comp:document.getElementById('cp').checked,notes:v('nt'),future:v('fu'),photos:photos,styles:styles,share:{on:shareOn,f:shareF}};
+ var b=document.getElementById('sv'),m=document.getElementById('msg');b.disabled=true;m.textContent='Saving…';
+ if(shareOn&&!username){
+  var un=v('un');
+  if(!/^[A-Za-z0-9_.]{3,20}$/.test(un)){b.disabled=false;m.textContent='Pick a username with 3-20 letters, numbers, _ or .';return}
+  var pr=await sb.from('profiles').insert({username:un});
+  if(pr.error){b.disabled=false;m.textContent=pr.error.code==='23505'?'That username is taken. Try another.':'Could not save username: '+pr.error.message;return}
+  username=un;
+ }
+ var d=Object.assign({},e);delete d.id;
+ var r=await sb.from('outfits').upsert({id:e.id,data:d});
+ if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
+ if(cur){items=items.map(function(x){return x.id===e.id?e:x})}else{items.push(e)}
+ var pb=await syncPublic(e);render();showLove();
+ if(pb&&pb.error){b.disabled=false;m.textContent='Saved to your closet, but sharing failed: '+pb.error.message;return}
+ close();
+}
+function safeImg(p){return typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p)}
+function mon(m){try{return new Date(m+'-15T12:00:00').toLocaleDateString(undefined,{month:'short',year:'numeric'})}catch(e){return m}}
+async function syncPublic(e){
+ if(!e.share||!e.share.on||!username)return sb.from('public_outfits').delete().eq('id',e.id);
+ var f=e.share.f,d={};
+ if(f.photos)d.photos=e.photos;if(f.nooir&&nz(e).length)d.nooir=nz(e);if(f.month)d.month=e.date.slice(0,7);
+ if(f.temps){d.tOut=e.tOut;d.tHome=e.tHome;d.range=e.range}if(f.wind){d.wind=e.wind;d.sky=e.sky}if(f.felt)d.felt=e.felt;
+ if(f.comfy){d.comfy=e.comfy;d.hours=e.hours;d.unit=e.unit}if(f.notes){d.what=e.what;d.notes=e.notes}
+ return sb.from('public_outfits').upsert({id:e.id,username:username,place:(f.place&&e.city)?e.city:'',data:d});
+}
+var VIEWS=['mine','craft','comm','fol','prof'],curProf='',newBanner=null;
+function tab(v){
+ curTab=v;VIEWS.forEach(function(x){document.getElementById(x).hidden=x!==v});
+ var on=function(id,t){document.getElementById(id).className=t?'':'off'};
+ on('tm',v==='mine');on('tcr',v==='craft');on('tc',v==='comm');on('tfo',v==='fol');on('mp',v==='prof'&&curProf===username);
+ document.getElementById('add').textContent=v==='craft'?'+ New piece':'+ New outfit';
+ if(v==='craft')renderCraft();if(v==='comm')loadComm();if(v==='fol')loadFol();
+}
+function badge(n){
+ if(n===null||n===undefined||n>100)return'';
+ if(n===0)return'<span class="bdg b0">✓ House of Nooir · No. 0</span>';
+ return'<span class="bdg '+(n<=3?'b3':n<=5?'b5':n<=10?'b10':'b100')+'">'+(n<=10?'★ ':'')+'Club Nooir No. '+n+'</span>';
+}
+async function clubMap(rows){
+ var names=[],m={};rows.forEach(function(o){if(names.indexOf(o.username)<0)names.push(o.username)});
+ if(!names.length)return m;
+ var r=await sb.from('profiles').select('username,club_no').in('username',names);
+ (r.data||[]).forEach(function(p){m[p.username]=p.club_no});return m;
+}
+function carousel(ph){
+ if(!ph.length)return '';
+ var many=ph.length>1;
+ return '<div class="car"><div class="car-track" role="group" aria-label="Outfit photos">'+ph.map(function(p,i){return '<img alt="Outfit photo '+(i+1)+' of '+ph.length+'" src="'+p+'">'}).join('')+'</div>'+(many?'<button type="button" class="car-nav car-prev" data-cd="-1" aria-label="Previous photo">‹</button><button type="button" class="car-nav car-next" data-cd="1" aria-label="Next photo">›</button><span class="car-n">1/'+ph.length+'</span><div class="car-dots">'+ph.map(function(p,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div>':'')+'</div>';
+}
+document.addEventListener('scroll',function(ev){
+ var t=ev.target;if(!t||!t.classList||!t.classList.contains('car-track'))return;
+ var i=Math.round(t.scrollLeft/t.clientWidth),car=t.parentNode;
+ [].forEach.call(car.querySelectorAll('.car-dots i'),function(d,k){d.className=k===i?'on':''});
+ var n=car.querySelector('.car-n');if(n)n.textContent=(i+1)+'/'+t.children.length;
+},true);
+function cardHtml(o,m){
+ var d=o.data||{},ph=(d.photos||[]).filter(safeImg).slice(0,3),t=[],h='';
+ h+='<div class="pc"><div class="meta"><button type="button" class="lnk" data-u="'+encodeURIComponent(o.username)+'">@'+esc(o.username)+'</button>'+badge(m[o.username])+(o.place?' · '+esc(o.place):'')+(d.month?' · '+esc(mon(d.month)):'')+'</div>';
+ h+=carousel(ph);
+ if(d.tOut)t.push(d.tOut+'°'+(d.tHome?' → '+d.tHome+'°':''));else if(RANGES.indexOf(d.range)>-1)t.push('In the '+d.range);
+ if(d.wind)t.push(d.wind);if(SKIES.indexOf(d.sky)>-1)t.push(d.sky);
+ if(t.length)h+='<div class="meta">'+esc(t.join(' · '))+'</div>';
+ ['felt','comfy'].forEach(function(k){if(d[k])h+='<span class="chip">'+esc(d[k])+'</span>'});
+ var np=nz(d).filter(function(p){return p&&TYPES.indexOf(p.type)>-1}).slice(0,6);
+ np.forEach(function(p){h+='<span class="chip">'+esc(pcLabel(p))+'</span>'});
+ if(np.length>1)h+='<div class="meta">Stacking '+np.length+' House of Nooir pieces</div>';
+ if(d.hours)h+='<div class="meta">Comfortable for '+esc(d.hours)+' '+(d.unit==='days'?'days':'hrs')+'</div>';
+ if(d.what)h+='<p>'+esc(d.what)+'</p>';if(d.notes)h+='<p>'+esc(d.notes)+'</p>';
+ return h+'<button type="button" class="ghost" data-r="'+encodeURIComponent(o.id)+'">Report</button></div>';
+}
+async function loadComm(){
+ var q=v('cq')?normCity(v('cq')).split(',')[0]:'',box=document.getElementById('clist');box.innerHTML='<p class="hint">Loading…</p>';
+ var r=sb.from('public_outfits').select('*').order('created_at',{ascending:false}).limit(40);
+ if(q)r=r.ilike('place','%'+q.replace(/[%_,()]/g,' ')+'%');
+ var x=await r;
+ if(x.error){box.innerHTML='<div class="empty">Could not load: '+esc(x.error.message)+'</div>';return}
+ var cl=await sb.from('profiles').select('username,club_no').not('club_no','is',null).lte('club_no',4);
+ var rows=x.data||[],m=await clubMap(rows),top='',cards='',ic=(cl.data||[]).slice().sort(function(a,b){return (a.club_no===0?999:a.club_no)-(b.club_no===0?999:b.club_no)});
+ if(ic.length&&!q)top='<div class="note"><p><b>Club Nooir</b></p><p>'+ic.map(function(p){return '<button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+badge(p.club_no)}).join(' ')+'</p></div>';
+ rows.forEach(function(o){cards+=cardHtml(o,m)});
+ box.innerHTML=top+(cards||'<div class="empty">'+(q?'No shared outfits for that place yet.':'Nothing shared yet. Choose “Share with community” when you save an outfit.')+'</div>');
+}
+async function loadFol(){
+ var box=document.getElementById('flist');box.innerHTML='<p class="hint">Loading…</p>';
+ var f=await sb.from('follows').select('followee').eq('follower',user.id),ids=(f.data||[]).map(function(x){return x.followee});
+ if(!ids.length){box.innerHTML='<div class="empty">You’re not following anyone yet. Tap a username in the Community tab to follow people.</div>';return}
+ var x=await sb.from('public_outfits').select('*').in('user_id',ids).order('created_at',{ascending:false}).limit(40),rows=x.data||[],m=await clubMap(rows);
+ box.innerHTML=rows.map(function(o){return cardHtml(o,m)}).join('')||'<div class="empty">The people you follow haven’t shared an outfit yet.</div>';
+}
+async function openProfile(name){
+ curProf=name;newBanner=null;tab('prof');
+ var box=document.getElementById('prof');box.innerHTML='<p class="hint">Loading…</p>';
+ var r=await sb.from('profiles').select('*').eq('username',name).maybeSingle(),p=r.data;
+ if(!p){box.innerHTML='<div class="empty">We couldn’t find that profile.</div>';return}
+ var me=p.user_id===user.id,n=p.club_no,club=n!==null&&n!==undefined&&n<=100,inner=club&&n<=10;
+ var cnt=function(col){return sb.from('follows').select('*',{count:'exact',head:true}).eq(col,p.user_id)};
+ var res=await Promise.all([cnt('followee'),cnt('follower'),sb.from('follows').select('follower').eq('follower',user.id).eq('followee',p.user_id).maybeSingle(),sb.from('public_outfits').select('*').eq('user_id',p.user_id).order('created_at',{ascending:false}).limit(30)]);
+ var isF=!!res[2].data,pub=res[3].data||[],m={};m[p.username]=n;
+ var h='<button type="button" class="ghost" data-back="1">Back</button>';
+ if(club)h+=safeImg(p.banner)?'<img class="ban" alt="" src="'+p.banner+'">':'<div class="ban ban0"></div>';
+ h+='<div class="pc"><div class="phd"><div class="av">'+esc(p.username.slice(0,2).toUpperCase())+'</div><div><h2>@'+esc(p.username)+'</h2><div>'+badge(n)+'</div></div></div>';
+ if(inner&&p.title)h+='<p class="meta">'+esc(p.title)+'</p>';
+ if(n!==null&&n<=3&&p.shoutout)h+='<div class="note"><p>'+esc(p.shoutout)+'</p></div>';
+ if(p.bio)h+='<p>'+esc(p.bio)+'</p>';h+=socHtml(p.socials);
+ h+='<p class="meta">'+(res[0].count||0)+' followers · '+(res[1].count||0)+' following</p>';
+ if(!me)h+='<button type="button" class="'+(isF?'ghost':'')+'" data-f="'+p.user_id+':'+(isF?1:0)+'">'+(isF?'Following':'Follow')+'</button>';
+ h+='</div>';
+ if(me){
+  h+='<div class="sharebox"><label>Edit your profile</label><label for="pb">Bio</label><textarea id="pb" maxlength="160">'+esc(p.bio)+'</textarea>'+socForm(p);
+  if(club)h+='<label for="pbn">Banner photo</label><input id="pbn" type="file" accept="image/*">';else h+='<p class="hint">Banners are for Club Nooir members.</p>';
+  if(inner)h+='<label for="pt">Title</label><input id="pt" maxlength="30" value="'+esc(p.title).replace(/"/g,'&quot;')+'" placeholder="Bag Collector"><label for="pp">Pinned outfit</label><select id="pp"><option value="">None</option>'+pub.map(function(o){return '<option value="'+encodeURIComponent(o.id)+'"'+(p.pinned===o.id?' selected':'')+'>'+esc((o.data&&o.data.month?mon(o.data.month):'Outfit')+(o.place?' · '+o.place:''))+'</option>'}).join('')+'</select>';
+  h+='<p class="hint" id="pmsg" role="status"></p><button type="button" id="psv">Save profile</button></div>';
+ }
+ var pin=inner&&p.pinned?pub.filter(function(o){return o.id===p.pinned})[0]:null;
+ if(pin)h+='<p class="meta" style="margin-top:18px">Pinned</p>'+cardHtml(pin,m);
+ var rest=pub.filter(function(o){return !pin||o.id!==pin.id});
+ h+=rest.map(function(o){return cardHtml(o,m)}).join('')||(pin?'':'<div class="empty">No shared outfits yet.</div>');
+ box.innerHTML=h;
+}
+function bannerFrom(file){return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var W=900,H=300,c=document.createElement('canvas');c.width=W;c.height=H;var sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);res(c.toDataURL('image/jpeg',.7))};im.onerror=function(){res(null)};im.src=r.result};r.readAsDataURL(file)})}
+async function saveProf(b){
+ var m=document.getElementById('pmsg');b.disabled=true;m.textContent='Saving…';
+ var u={bio:v('pb')},t=document.getElementById('pt'),pp=document.getElementById('pp');
+ if(t)u.title=t.value.trim();if(document.getElementById('sgi'))u.socials=socRead();if(pp)u.pinned=decodeURIComponent(pp.value);if(newBanner)u.banner=newBanner;
+ var r=await sb.from('profiles').update(u).eq('user_id',user.id);
+ if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
+ openProfile(curProf);
+}
+function cardClick(ev){
+ var cn=ev.target.closest('button[data-cd]');if(cn){var tr=cn.parentNode.querySelector('.car-track');tr.scrollBy({left:(+cn.getAttribute('data-cd'))*tr.clientWidth,behavior:'smooth'});return}
+ var u=ev.target.closest('button[data-u]');if(u){openProfile(decodeURIComponent(u.getAttribute('data-u')));return}
+ var b=ev.target.closest('button[data-r]');if(!b)return;b.disabled=true;
+ sb.from('reports').insert({outfit_id:decodeURIComponent(b.getAttribute('data-r'))}).then(function(r){b.textContent=r.error?'Could not report':'Reported. Thank you.'});
+}
+/*LOVE*/
+var MST={o1:'You logged your very first outfit. This is where your story starts.',o5:'Five outfits in. I’m starting to really see you.',o10:'Ten outfits. Patterns are showing up and I’m paying attention.',o25:'Twenty-five outfits. Look at the record you’re building of yourself.',o50:'Fifty outfits. You know your own style better than you did when we started.',o100:'One hundred outfits. A whole wardrobe’s worth of you, saved.',stack1:'You stacked more than one House of Nooir piece in a single outfit. That takes confidence.',great10:'You’ve felt great in ten outfits now. You’re getting dressed for yourself, and it shows.'};
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function periodKey(f){
+ var d=new Date(),y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate();
+ if(f==='Daily')return y+'-'+mo+'-'+da;
+ if(f==='Monthly')return y+'-'+mo;
+ var t=new Date(Date.UTC(y,d.getMonth(),da)),dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);
+ var ys=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+Math.ceil(((t-ys)/86400000+1)/7);
+}
+function observe(){
+ var L=items.slice().sort(function(a,b){return b.date.localeCompare(a.date)}),out=[];
+ if(!L.length)return out;
+ var rec=L.slice(0,10),rg=rec.filter(function(e){return e.felt==='Felt great'}).length;
+ if(rec.length>=3&&rg>=Math.ceil(rec.length/2))out.push({t:'You felt great in '+rg+' of your last '+rec.length+' outfits. Comfort looks good on you.'});
+ var jr=L.filter(function(e){return e.comfy==='Just right'}).length;
+ if(jr>=3)out.push({t:'“Just right” has come up '+jr+' times. You’re learning exactly what works in each kind of weather.'});
+ var st=L.filter(function(e){return nz(e).length>1})[0];
+ if(st)out.push({t:'You stacked '+nz(st).length+' House of Nooir pieces in one outfit. That takes confidence.'});
+ var cnt={};L.forEach(function(e){nz(e).forEach(function(p){if(p.no){var k=pcLabel(p);cnt[k]=(cnt[k]||0)+1}})});
+ var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];
+ if(top&&cnt[top]>=3)out.push({t:top+' has shown up '+cnt[top]+' times. Some pieces just feel like home.'});
+ var ts=L.map(function(e){return e.tOut===''||e.tOut===undefined?NaN:+e.tOut}).filter(function(x){return !isNaN(x)});
+ if(ts.length>=3){var lo=Math.min.apply(null,ts),hi=Math.max.apply(null,ts);if(hi-lo>=25)out.push({t:'You’ve dressed for everything from '+lo+'° to '+hi+'°. You handle changing weather better every time.'})}
+ (prefs.aesth||[]).forEach(function(a){var c=L.filter(function(e){return(e.styles||[]).indexOf(a)>-1}).length;if(c>=2)out.push({t:'You said you wanted to explore '+a.toLowerCase()+'. You’ve logged '+c+' outfits in that world. Look how far you’ve come.'})});
+ var tag={};L.forEach(function(e){(e.styles||[]).forEach(function(x){tag[x]=(tag[x]||0)+1})});
+ var fav=Object.keys(tag).sort(function(a,b){return tag[b]-tag[a]})[0];
+ if(fav&&tag[fav]>=3)out.push({t:fav+' keeps coming back. That might just be your style speaking.'});
+ var cp=L.filter(function(e){return e.comp}).length;
+ if(cp>=3)out.push({t:'You’ve marked '+cp+' outfits that got compliments. I noticed first.'});
+ return out;
+}
+function compose(t,seed){
+ var nick=prefs.nick||'',vo=prefs.voice||'Warm',end=({Warm:['I love that for you.','I’m so glad to be your closet.'],Playful:['We love to see it.','Okay, we see you.'],Calm:['']})[vo]||[''];
+ if(nick)t=/^You/.test(t)?nick+', y'+t.slice(1):nick+'. '+t;
+ var e=end[hash(seed)%end.length];return e?t+' '+e:t;
+}
+function makeNote(pk){
+ var o=observe(),n=items.length,t;
+ if(!n)t='Welcome. Your closet is ready whenever you are.';
+ else if(o.length)t=o[hash(pk)%o.length].t;
+ else t='You’ve logged '+n+' outfit'+(n>1?'s':'')+'. I’m paying attention, and I like what I see.';
+ return compose(t,pk);
+}
+function milestones(){
+ var out=[],n=items.length;
+ [1,5,10,25,50,100].forEach(function(m){if(n>=m)out.push({k:'o'+m,t:MST['o'+m]})});
+ if(items.some(function(e){return nz(e).length>1}))out.push({k:'stack1',t:MST.stack1});
+ if(items.filter(function(e){return e.felt==='Felt great'}).length>=10)out.push({k:'great10',t:MST.great10});
+ return out;
+}
+/*ENDLOVE*/
+function savePrefs(){return sb.from('closet_prefs').upsert({user_id:user.id,data:prefs})}
+async function showLove(){
+ var el=document.getElementById('ln');
+ if(!prefsOk||!user){el.hidden=true;return}
+ var f=prefs.freq||'Weekly',pk=periodKey(f),note=prefs.note,changed=false;
+ if(f==='Milestones only'){
+  var shown=prefs.shown||[],ms=milestones().filter(function(m){return shown.indexOf(m.k)<0});
+  if(ms.length){var m=ms[ms.length-1];note={ms:true,text:compose(m.t,m.k)};prefs.shown=shown.concat(ms.map(function(x){return x.k}));changed=true}
+  else if(!note||!note.ms)note=null;
+ }else if(!note||note.p!==pk||note.f!==f){note={p:pk,f:f,text:makeNote(pk)};changed=true}
+ if(changed){prefs.note=note;await savePrefs()}
+ if(!note||!note.text){el.hidden=true;return}
+ el.hidden=false;el.innerHTML='<div class="eyebrow">A love note from your closet</div><p>'+esc(note.text)+'</p><p class="sig">Your closet</p>';
+}
+function maybeOnboard(){if(prefsOk&&!prefs.asked)openSettings(true)}
+function paintQ(){
+ var map={qn:function(x){return x==='No nickname'?dr.nick==='':dr.nick===x},qm:function(x){return dr.matters.indexOf(x)>-1},qa:function(x){return dr.aesth.indexOf(x)>-1},qv:function(x){return dr.voice===x},qr:function(x){return dr.freq===x}};
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)[].forEach.call(el.children,function(c){c.className=map[id](c.textContent)?'on':''})});
+}
+function openSettings(first){
+ dr=Object.assign({nick:'',matters:[],aesth:[],goals:'',voice:'Warm',freq:'Weekly'},prefs);
+ dr.matters=(dr.matters||[]).slice();dr.aesth=(dr.aesth||[]).slice();
+ var A=AESTH.concat(dr.aesth.filter(function(x){return AESTH.indexOf(x)<0}));
+ var ch=function(id,l){return '<div class="opts" id="'+id+'">'+l.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')+'</div>'};
+ var custom=dr.nick&&NICKS.indexOf(dr.nick)<0?dr.nick:'';
+ document.getElementById('qf').innerHTML='<h2>Your closet’s voice</h2><p class="hint">Everything here is optional, and you can change it anytime.</p>'+
+ (prefsOk?'':'<p class="hint">Settings need one quick setup step in Supabase before they can be saved.</p>')+
+ '<label>What should your closet call you?</label>'+ch('qn',NICKS.concat(['No nickname']))+'<input id="qc" placeholder="Or type your own" maxlength="20" style="margin-top:8px" value="'+esc(custom).replace(/"/g,'&quot;')+'">'+
+ '<label>What matters most when getting dressed?</label>'+ch('qm',MATTERS)+
+ '<label>Styles you want to explore</label>'+ch('qa',A)+'<div class="row" style="margin-top:8px"><input id="qx" placeholder="Add your own" maxlength="24"><button type="button" class="ghost" id="qxa">Add</button></div>'+
+ '<label for="qg">Your wardrobe goals</label><textarea id="qg" maxlength="300">'+esc(dr.goals||'')+'</textarea>'+
+ '<label>How should your closet talk to you?</label>'+ch('qv',VOICES)+
+ '<label>How often would you like a love note?</label>'+ch('qr',FREQS)+'<p class="hint">Notes only appear on your home page. No pop-ups and no push notifications.</p>'+
+ '<p class="hint" id="qmsg" role="status"></p><div class="bar"><button type="button" class="ghost" id="qk">'+(first?'Skip for now':'Close')+'</button><button type="button" id="qsv">Save</button></div>'+
+ (first?'':'<div class="sharebox" style="margin-top:30px"><label>Delete my account</label><p class="hint">This permanently deletes your closet, photos, shared outfits, and profile.</p><button type="button" class="ghost" id="qdel">Delete my account</button><div id="qdbox" hidden><label for="qdc">Type DELETE to confirm</label><input id="qdc" autocomplete="off"><button type="button" id="qdc2" style="margin-top:8px">Delete everything</button></div></div>');
+ paintQ();document.getElementById('qs').hidden=false;window.scrollTo(0,0);
+}
+var CITY_AL={'nyc':'New York, NY','new york':'New York, NY','new york city':'New York, NY','bk':'New York, NY','brooklyn':'New York, NY','queens':'New York, NY','bx':'New York, NY','bronx':'New York, NY','the bronx':'New York, NY','manhattan':'New York, NY','staten island':'New York, NY','la':'Los Angeles, CA','los angeles':'Los Angeles, CA','chi':'Chicago, IL','chicago':'Chicago, IL','atl':'Atlanta, GA','atlanta':'Atlanta, GA','mia':'Miami, FL','miami':'Miami, FL','psl':'Port St. Lucie, FL','port st lucie':'Port St. Lucie, FL','port saint lucie':'Port St. Lucie, FL','phl':'Philadelphia, PA','philly':'Philadelphia, PA','philadelphia':'Philadelphia, PA','sf':'San Francisco, CA','san francisco':'San Francisco, CA','dc':'Washington, DC','washington dc':'Washington, DC'};
+function capw(x){return x.split(' ').map(function(w){return w?w.charAt(0).toUpperCase()+w.slice(1):w}).join(' ')}
+function normCity(raw){
+ var t=String(raw||'').trim();if(!t)return '';
+ var parts=t.split(',').map(function(x){return x.trim()}),k=parts[0].toLowerCase().replace(/[^a-z ]/g,' ').replace(/ +/g,' ').trim();
+ if(CITY_AL[k])return CITY_AL[k];
+ parts[0]=capw(parts[0]);if(parts[1])parts[1]=parts[1].length<=3?parts[1].toUpperCase():capw(parts[1]);
+ return parts.join(', ');
+}
+(function(){var seen={},h='';Object.keys(CITY_AL).forEach(function(k){var c=CITY_AL[k];if(!seen[c]){seen[c]=1;h+='<option value="'+c+'">'}});document.getElementById('cities').innerHTML=h})();
+var SOC=[['instagram','Instagram','https://www.instagram.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['youtube','YouTube','https://www.youtube.com/@'],['facebook','Facebook','https://www.facebook.com/']];
+function socHtml(so){so=so||{};var h=SOC.filter(function(x){return /^[A-Za-z0-9_.-]{1,40}$/.test(so[x[0]]||'')}).map(function(x){return '<a class="soc" href="'+x[2]+encodeURIComponent(so[x[0]])+'" target="_blank" rel="noopener noreferrer">'+x[1]+'</a>'}).join('');return h?'<p class="socs">'+h+'</p>':''}
+function hnd(x){x=String(x||'').trim();var p=x.split('?')[0].split('/').filter(Boolean);x=(p[p.length-1]||'').replace('@','');return /^[A-Za-z0-9_.-]{1,40}$/.test(x)?x:''}
+function socRead(){return{instagram:hnd(document.getElementById('sgi').value),tiktok:hnd(document.getElementById('sgt').value),youtube:hnd(document.getElementById('sgy').value),facebook:hnd(document.getElementById('sgf').value)}}
+function socForm(p){
+ if(p.socials===undefined)return '<p class="hint">Social links need one setup step in Supabase first.</p>';
+ var so=p.socials||{};
+ return '<label>Social links</label><p class="hint">Just your handle, like houseofnooir. Leave blank to hide.</p>'+[['sgi','instagram','Instagram'],['sgt','tiktok','TikTok'],['sgy','youtube','YouTube'],['sgf','facebook','Facebook']].map(function(f){return '<input id="'+f[0]+'" placeholder="'+f[2]+'" maxlength="60" style="margin-top:6px" value="'+attr(so[f[1]]||'')+'" aria-label="'+f[2]+' handle">'}).join('');
+}
+async function loadFoot(){var r=await sb.from('profiles').select('socials').eq('club_no',0).maybeSingle();var h=r.data?socHtml(r.data.socials):'';document.getElementById('foot').innerHTML=h?'<p class="meta">Follow House of Nooir</p>'+h:''}
+var yp=[{w:'',h:'',q:1}],yW=45,yE=10,toolOn='';
+function calcYard(){
+ var W=+yW||0,out=document.getElementById('yres'),rects=[],bad='';
+ yp.forEach(function(p){var w=+p.w,h=+p.h,q=Math.min(+p.q||1,200);if(!(w>0&&h>0))return;if(w>W&&h<=W){var t=w;w=h;h=t}if(w>W){bad='A piece is wider than your fabric.';return}for(var i=0;i<q;i++)rects.push({w:w,h:h})});
+ if(bad){out.textContent=bad;return}
+ if(!rects.length||!(W>0)){out.textContent='Add your fabric width and at least one piece.';return}
+ rects.sort(function(a,b){return b.h-a.h});var rows=[];
+ rects.forEach(function(r){var row=rows.filter(function(x){return x.rem>=r.w})[0];if(!row){row={rem:W,h:r.h};rows.push(row)}row.rem-=r.w});
+ var len=rows.reduce(function(s,x){return s+x.h},0)*(1+(+yE||0)/100),yd=Math.ceil(len/36*8)/8;
+ out.innerHTML='About <b>'+yd+' yards</b> ('+Math.round(len)+' inches).<br><span class="meta">An estimate for plain fabric. Directional prints, napped fabrics, and pattern matching need more, so lay your pieces out to be sure.</span>';
+}
+function showTool(){
+ var box=document.getElementById('toolbox'),h='';
+ document.getElementById('tby').className=toolOn==='yard'?'':'off';document.getElementById('tbg').className=toolOn==='guide'?'':'off';
+ if(toolOn==='yard'){
+  h='<div class="sharebox"><label>Fabric yardage estimate</label><p class="hint">Enter each cut piece in inches, seam allowance included.</p><div class="row"><div><label for="yw">Fabric width (in)</label><input id="yw" type="number" inputmode="decimal" value="'+yW+'"></div><div><label for="ye">Extra (%)</label><input id="ye" type="number" inputmode="decimal" value="'+yE+'"></div></div><label>Pieces: width, height, how many</label>';
+  yp.forEach(function(p,i){h+='<div class="row pr"><input data-y="w" data-i="'+i+'" type="number" inputmode="decimal" placeholder="Width" value="'+attr(p.w)+'" aria-label="Piece width"><input data-y="h" data-i="'+i+'" type="number" inputmode="decimal" placeholder="Height" value="'+attr(p.h)+'" aria-label="Piece height"><input data-y="q" data-i="'+i+'" type="number" inputmode="numeric" placeholder="Qty" value="'+attr(p.q)+'" aria-label="Quantity"><button type="button" class="ghost" data-yx="'+i+'">Remove</button></div>'});
+  h+='<button type="button" class="ghost" id="yadd" style="margin-top:8px">+ Add a piece</button><p id="yres"></p></div>';
+ }else if(toolOn==='guide'){
+  h='<div class="sharebox guide"><label>Stitch and seam guide</label><p class="hint">Starting points. Your pattern and fabric always win.</p><table><tr><th>Seam allowance</th><th>Typical</th></tr><tr><td>Commercial garment patterns</td><td>5/8 in (1.5 cm)</td></tr><tr><td>Many indie patterns</td><td>3/8 to 1/2 in</td></tr><tr><td>Bags and pouches</td><td>3/8 to 1/2 in</td></tr><tr><td>Curves, necklines</td><td>Trim to 1/4 in</td></tr></table><table><tr><th>Stitch length</th><th>Use</th></tr><tr><td>1.5 to 2.0 mm</td><td>Lightweight, sheer</td></tr><tr><td>2.5 mm</td><td>Everyday, medium weight</td></tr><tr><td>3.0 mm</td><td>Heavy fabric, denim</td></tr><tr><td>3.0 to 3.5 mm</td><td>Topstitching</td></tr><tr><td>4 to 5 mm</td><td>Basting, gathering</td></tr></table><table><tr><th>Needle</th><th>Fabric</th></tr><tr><td>60/8 to 70/10</td><td>Chiffon, fine silk</td></tr><tr><td>80/12</td><td>Cotton, satin, lining</td></tr><tr><td>90/14 to 100/16</td><td>Denim, canvas, bag fabric</td></tr><tr><td>Ballpoint 70/10 to 90/14</td><td>Knits and stretch</td></tr></table></div>';
+ }
+ box.innerHTML=h;if(toolOn==='yard')calcYard();
+}
+var CATS=['Bag','Dress','Top','Skirt','Pants','Jacket','Alteration','Beading / trim','Pattern drafting','Other'],TECHS=['Hand-beading','Hand-stitching','Machine sewing','Structured lining','Zipper install','Closures & hardware','Pattern drafting','Embroidery','Appliqué','Boning & structure','Piping & binding','Pleating & draping','Tailoring & fitting','Dyeing & finishing'],LEVELS=['Beginner','Easy','Medium','Hard','Expert'];
+function attr(x){return esc(x).replace(/"/g,'&quot;')}
+function paintC(){
+ var map={ccat:function(x){return x===ccat},cst:function(x){return x===cstat},ctq:function(x){return ctechs.indexOf(x)>-1},clv:function(x){return LEVELS.indexOf(x)+1===cdiff}};
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)[].forEach.call(el.children,function(c){c.className=map[id](c.textContent)?'on':''})});
+}
+function drawCThumbs(){
+ var h='';cphotos.forEach(function(p,i){h+='<div class="th"><img alt="Piece photo '+(i+1)+'" src="'+p+'"><button type="button" class="ghost" data-x="'+i+'">Remove</button></div>'});
+ document.getElementById('cthumbs').innerHTML=h;document.getElementById('cph').disabled=cphotos.length>=3;
+}
+function openCraft(id){
+ cc=crafts.filter(function(e){return e.id===id})[0]||null;
+ var e=cc||{name:'',cat:'Bag',date:today(),hours:'',status:'In progress',techs:[],mats:'',diff:0,photos:[],learned:'',next:''};
+ ctechs=(e.techs||[]).slice();cphotos=(e.photos||[]).slice();ccat=e.cat;cstat=e.status;cdiff=e.diff||0;
+ var tl=TECHS.slice();crafts.forEach(function(c){(c.techs||[]).forEach(function(t){if(tl.indexOf(t)<0)tl.push(t)})});ctechs.forEach(function(t){if(tl.indexOf(t)<0)tl.push(t)});
+ var ch=function(id,l){return '<div class="opts" id="'+id+'">'+l.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')+'</div>'};
+ document.getElementById('cform').innerHTML='<h2>'+(cc?'Edit piece':'New piece')+'</h2>'+
+ '<label for="cn">Piece or project name</label><input id="cn" value="'+attr(e.name)+'" placeholder="Bag No. 25, beaded clutch">'+
+ '<label>Category</label>'+ch('ccat',CATS)+
+ '<div class="row"><div><label for="cd">Date</label><input id="cd" type="date" value="'+e.date+'"></div><div><label for="ch">Hours spent</label><input id="ch" type="number" inputmode="decimal" value="'+attr(e.hours)+'"></div></div>'+
+ '<p class="hint">Date you finished, or last worked on it. Edit later to add more hours.</p>'+
+ '<label>Status</label>'+ch('cst',['In progress','Finished'])+
+ '<label>Techniques used</label>'+ch('ctq',tl)+'<div class="row" style="margin-top:8px"><input id="ctx" placeholder="Add your own" maxlength="30"><button type="button" class="ghost" id="ctxa">Add</button></div>'+
+ '<label for="cm">Materials</label><textarea id="cm">'+esc(e.mats)+'</textarea>'+
+ '<label>How hard was it?</label>'+ch('clv',LEVELS)+
+ '<label for="cph">Photos (up to 3)</label><p class="hint">Progress shots or the finished piece.</p><input id="cph" type="file" accept="image/*" multiple><div id="cthumbs"></div>'+
+ '<label for="cl">What I learned</label><textarea id="cl">'+esc(e.learned)+'</textarea>'+
+ '<label for="cx">Next time</label><textarea id="cx">'+esc(e.next)+'</textarea>'+
+ '<p class="hint" id="cmsg" role="status"></p><div class="bar"><button type="button" class="ghost" id="ccn">Close</button><button type="button" id="csv">Save piece</button></div>'+
+ (cc?'<div class="bar"><button type="button" class="ghost" id="cdl">Delete piece</button></div>':'');
+ paintC();drawCThumbs();document.getElementById('csheet').hidden=false;window.scrollTo(0,0);
+}
+async function saveCraft(b){
+ var m=document.getElementById('cmsg'),name=v('cn');
+ if(!name){m.textContent='Give this piece a name.';return}
+ var e={id:cc?cc.id:uid(),kind:'craft',name:name,cat:ccat,date:v('cd')||today(),hours:v('ch'),status:cstat,techs:ctechs.slice(),mats:v('cm'),diff:cdiff,photos:cphotos.slice(),learned:v('cl'),next:v('cx')};
+ b.disabled=true;m.textContent='Saving…';
+ var d=Object.assign({},e);delete d.id;
+ var r=await sb.from('outfits').upsert({id:e.id,data:d});
+ if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
+ if(cc)crafts=crafts.map(function(x){return x.id===e.id?e:x});else crafts.push(e);
+ document.getElementById('csheet').hidden=true;renderCraft();
+}
+async function delCraft(b){
+ if(!b.getAttribute('data-armed')){b.setAttribute('data-armed','1');b.textContent='Tap again to delete for good';return}
+ var r=await sb.from('outfits').delete().eq('id',cc.id);
+ if(r.error){document.getElementById('cmsg').textContent='Could not delete: '+r.error.message;return}
+ crafts=crafts.filter(function(x){return x.id!==cc.id});document.getElementById('csheet').hidden=true;renderCraft();
+}
+function cpick(ev){
+ var files=[].slice.call(ev.target.files).slice(0,3-cphotos.length);ev.target.value='';
+ files.reduce(function(ch,f){return ch.then(function(){return shrink(f)}).then(function(d){if(d&&cphotos.length<3){cphotos.push(d);drawCThumbs()}})},Promise.resolve());
+}
+function renderCraft(){
+ var dash=document.getElementById('cdash'),list=document.getElementById('clist2');
+ var L=crafts.slice().sort(function(a,b){return a.date.localeCompare(b.date)}),H=function(e){return +e.hours||0},rnd=function(n){return Math.round(n*10)/10};
+ if(!L.length){dash.innerHTML='<div class="empty">Log your first piece and your skill growth builds itself here: hours, pieces finished, and every new technique you pick up.</div>';list.innerHTML='';return}
+ var fin=L.filter(function(e){return e.status==='Finished'}),tot=L.reduce(function(s,e){return s+H(e)},0),T={};
+ L.forEach(function(e){(e.techs||[]).forEach(function(t){var o=T[t]||(T[t]={n:0,f:0,first:e.date});o.n++;if(e.status==='Finished')o.f++;if(e.date<o.first)o.first=e.date})});
+ var tn=Object.keys(T).sort(function(a,b){return T[b].n-T[a].n});
+ var h='<div class="stats"><div class="stat"><b>'+rnd(tot)+'</b><span>Hours</span></div><div class="stat"><b>'+fin.length+'</b><span>Finished</span></div><div class="stat"><b>'+tn.length+'</b><span>Techniques</span></div></div>';
+ var M={};L.forEach(function(e){var k=e.date.slice(0,7);M[k]=(M[k]||0)+H(e)});
+ var mk=Object.keys(M).sort().slice(-6),mx=Math.max.apply(null,mk.map(function(k){return M[k]}))||1;
+ h+='<h3>Hours by month</h3>'+mk.map(function(k){return '<div class="bar2"><span style="width:62px;flex:none">'+esc(mon(k))+'</span><i style="width:calc((100% - 120px)*'+(M[k]/mx).toFixed(2)+')"></i><span>'+rnd(M[k])+'</span></div>'}).join('');
+ if(tn.length)h+='<h3>Techniques</h3>'+tn.map(function(t){var o=T[t];return '<p class="tq"><b>'+esc(t)+'</b> <span class="chip">'+(o.f>=3?'Mastered':'Learning')+'</span><br><span class="meta">'+o.n+' piece'+(o.n>1?'s':'')+' · first used '+esc(mon(o.first.slice(0,7)))+'</span></p>'}).join('');
+ var hd=fin.slice().sort(function(a,b){return (b.diff||0)-(a.diff||0)})[0];
+ if(hd&&hd.diff)h+='<p class="meta">Hardest finished piece: <b>'+esc(hd.name)+'</b> ('+LEVELS[hd.diff-1]+')</p>';
+ var ev=[],cum=0,ms=[10,25,50,100,250,500],mi=0;
+ tn.forEach(function(t){ev.push({d:T[t].first,t:'First time using '+t.toLowerCase()+'.'})});
+ L.forEach(function(e){cum+=H(e);while(mi<ms.length&&cum>=ms[mi]){ev.push({d:e.date,t:ms[mi]+' hours of making.'});mi++}});
+ [1,5,10,25].forEach(function(n){if(fin[n-1])ev.push({d:fin[n-1].date,t:n===1?'You finished your first piece: '+fin[0].name+'.':n+' pieces finished.'})});
+ var ex=fin.filter(function(e){return e.diff===5})[0];if(ex)ev.push({d:ex.date,t:'Your first expert-level piece: '+ex.name+'.'});
+ ev.sort(function(a,b){return b.d.localeCompare(a.d)});
+ h+='<h3>Skill growth timeline</h3><div class="tl">'+ev.slice(0,12).map(function(x){return '<p><span class="meta">'+esc(fmt(x.d))+'</span><br>'+esc(x.t)+'</p>'}).join('')+'</div>';
+ dash.innerHTML=h;
+ list.innerHTML='<h3>Your pieces</h3>'+L.slice().reverse().map(function(e){
+  var ph=e.photos&&e.photos[0]&&safeImg(e.photos[0])?'<img alt="Photo of '+attr(e.name)+'" src="'+e.photos[0]+'">':'<div class="noimg"></div>';
+  return '<div class="entry" tabindex="0" role="button" data-id="'+e.id+'">'+ph+'<div><h2>'+esc(e.name)+'</h2><div class="meta">'+esc(e.cat)+' · '+esc(fmt(e.date))+(H(e)?' · '+rnd(H(e))+' hrs':'')+'</div><span class="chip">'+esc(e.status)+'</span>'+(e.diff?'<span class="chip">'+LEVELS[e.diff-1]+'</span>':'')+(e.techs||[]).slice(0,3).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'</div></div>';
+ }).join('');
+}
+async function del(){
  var b=document.getElementById('dl');
  if(!delArmed){delArmed=true;b.textContent='Tap again to delete for good';return}
- items=items.filter(function(x){return x.id!==cur.id});persist();close();render();
+ await sb.from('public_outfits').delete().eq('id',cur.id);
+ var r=await sb.from('outfits').delete().eq('id',cur.id);
+ if(r.error){document.getElementById('msg').textContent='Could not delete: '+r.error.message;return}
+ items=items.filter(function(x){return x.id!==cur.id});close();render();
 }
-document.getElementById('add').onclick=function(){openForm(null)};
+function amsg(t){document.getElementById('am').textContent=t}
+async function doAuth(up){
+ var e=v('em'),p=document.getElementById('pw').value;
+ if(!e||p.length<6){amsg('Enter your email and a password with at least 6 characters.');return}
+ amsg('One moment…');
+ var r=up?await sb.auth.signUp({email:e,password:p}):await sb.auth.signInWithPassword({email:e,password:p});
+ if(r.error){amsg(r.error.message);return}
+ if(!r.data.session){amsg('Check your email to confirm your account, then sign in.');return}
+ start(r.data.session.user);
+}
+async function start(u){
+ if(recovering)return;
+ user=u;document.getElementById('auth').hidden=true;
+ var clr=function(){document.getElementById('q').value='';document.getElementById('cq').value='';render()};clr();setTimeout(clr,600);
+ var pf=await sb.from('profiles').select('username').eq('user_id',u.id).maybeSingle();username=pf.data?pf.data.username:'';
+ var pq=await sb.from('closet_prefs').select('data').eq('user_id',u.id).maybeSingle();prefsOk=!pq.error;prefs=(pq.data&&pq.data.data)||{};
+ var r=await sb.from('outfits').select('id,data');
+ var all=(r.data||[]).map(function(x){var o=x.data;o.id=x.id;if(!o.photos)o.photos=[];return o});
+ items=all.filter(function(o){return o.kind!=='craft'}).map(function(o){o.city=normCity(o.city);return o});crafts=all.filter(function(o){return o.kind==='craft'});
+ render();legacy();showLove();loadFoot();
+ if(!username)document.getElementById('nm').hidden=false;else maybeOnboard();
+}
+function legacy(){
+ var n=0;try{n=JSON.parse(localStorage.getItem(KEY)||'[]').length}catch(e){}
+ var d=document.getElementById('lg');d.hidden=!n;
+ d.innerHTML=n?'<p>You have '+n+' outfit'+(n>1?'s':'')+' saved on this device only.</p><button type="button" id="imp">Add them to my account</button>':'';
+ if(n)document.getElementById('imp').onclick=imp;
+}
+async function imp(){
+ var loc=[];try{loc=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+ loc=loc.map(function(e){if(!e.photos)e.photos=e.photo?[e.photo]:[];delete e.photo;return e});
+ var rows=loc.map(function(e){var d=Object.assign({},e);delete d.id;return{id:e.id,data:d}});
+ var r=await sb.from('outfits').upsert(rows);
+ if(r.error){document.getElementById('lg').textContent='Could not add them: '+r.error.message;return}
+ try{localStorage.removeItem(KEY)}catch(e){}
+ loc.forEach(function(e){if(!items.some(function(x){return x.id===e.id}))items.push(e)});legacy();render();
+}
+document.getElementById('si').onclick=function(){doAuth(false)};document.getElementById('su').onclick=function(){doAuth(true)};
+document.getElementById('fp').onclick=async function(){
+ var e=v('em');
+ if(!e){amsg('Type your email above, then tap Forgot password.');return}
+ amsg('One moment…');
+ var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+ amsg(r.error?r.error.message:'If that email has an account, a reset link is on its way. Check your spam folder too.');
+};
+document.getElementById('rb').onclick=async function(){
+ var p=document.getElementById('np').value,m=document.getElementById('rmsg');
+ if(p.length<6){m.textContent='Use at least 6 characters.';return}
+ this.disabled=true;m.textContent='Saving…';
+ var r=await sb.auth.updateUser({password:p});
+ if(r.error){this.disabled=false;m.textContent=r.error.message;return}
+ recovering=false;document.getElementById('rs').hidden=true;document.getElementById('np').value='';this.disabled=false;
+ start(r.data.user);
+};
+document.getElementById('so').onclick=async function(){await sb.auth.signOut();items=[];user=null;username='';crafts=[];prefs={};prefsOk=true;document.getElementById('ln').hidden=true;tab('mine');render();document.getElementById('auth').hidden=false};
+document.getElementById('tm').onclick=function(){tab('mine')};document.getElementById('tc').onclick=function(){tab('comm')};document.getElementById('tfo').onclick=function(){tab('fol')};
+document.getElementById('cs').onclick=loadComm;document.getElementById('cq').onkeydown=function(ev){if(ev.key==='Enter')loadComm()};
+document.getElementById('clist').onclick=cardClick;document.getElementById('flist').onclick=cardClick;
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('thm');if(b)b.textContent=t==='dark'?'Light mode':'Dark mode'}
+var theme='dark';try{theme=localStorage.getItem('noir-theme')||'dark'}catch(e){}
+applyTheme(theme);
+document.getElementById('thm').onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme(theme);try{localStorage.setItem('noir-theme',theme)}catch(e){}};
+document.getElementById('cset').onclick=function(){openSettings(false)};
+document.getElementById('qf').oninput=function(ev){if(ev.target.id==='qc'){dr.nick=ev.target.value.trim();paintQ()}};
+document.getElementById('qf').onclick=async function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var g=b.parentNode.id,t=b.textContent,id=b.id,msg=function(x){document.getElementById('qmsg').textContent=x};
+ if(g==='qn'){dr.nick=t==='No nickname'?'':t;document.getElementById('qc').value='';paintQ()}
+ else if(g==='qm'||g==='qa'){var arr=g==='qm'?dr.matters:dr.aesth,i=arr.indexOf(t);if(i<0)arr.push(t);else arr.splice(i,1);paintQ()}
+ else if(g==='qv'){dr.voice=t;paintQ()}
+ else if(g==='qr'){dr.freq=t;paintQ()}
+ else if(id==='qxa'){var x=document.getElementById('qx'),val=x.value.trim();if(val&&dr.aesth.indexOf(val)<0){dr.aesth.push(val);var nb=document.createElement('button');nb.type='button';nb.textContent=val;document.getElementById('qa').appendChild(nb);paintQ()}x.value=''}
+ else if(id==='qk'){if(prefsOk&&!prefs.asked){prefs.asked=true;await savePrefs()}document.getElementById('qs').hidden=true}
+ else if(id==='qsv'){
+  if(!prefsOk){msg('Run the setup step in Supabase first, then try again.');return}
+  b.disabled=true;dr.goals=document.getElementById('qg').value.trim();
+  prefs=Object.assign({},prefs,dr,{asked:true,note:null});
+  var r=await savePrefs();
+  if(r.error){b.disabled=false;msg('Could not save: '+r.error.message);return}
+  document.getElementById('qs').hidden=true;showLove();
+ }
+ else if(id==='qdel'){document.getElementById('qdbox').hidden=false;b.hidden=true}
+ else if(id==='qdc2'){
+  if(document.getElementById('qdc').value.trim()!=='DELETE'){msg('Type DELETE exactly to confirm.');return}
+  b.disabled=true;var d=await sb.rpc('delete_my_account');
+  if(d.error){b.disabled=false;msg('Could not delete: '+d.error.message);return}
+  await sb.auth.signOut();location.reload();
+ }
+};
+document.getElementById('mp').onclick=function(){if(username)openProfile(username)};
+document.getElementById('prof').onclick=async function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ if(b.getAttribute('data-back')){tab('comm');return}
+ var f=b.getAttribute('data-f');
+ if(f){var a=f.split(':');b.disabled=true;if(a[1]==='1'){await sb.from('follows').delete().eq('follower',user.id).eq('followee',a[0])}else{await sb.from('follows').insert({followee:a[0]})}openProfile(curProf);return}
+ if(b.id==='psv'){saveProf(b);return}
+ cardClick(ev);
+};
+document.getElementById('prof').onchange=async function(ev){if(ev.target.id==='pbn'&&ev.target.files[0]){newBanner=await bannerFrom(ev.target.files[0]);var pm=document.getElementById('pmsg');if(pm)pm.textContent=newBanner?'Banner ready. Tap Save profile.':'Could not read that photo.'}};
+document.getElementById('nb').onclick=async function(){
+ var un=document.getElementById('nu').value.trim(),m=document.getElementById('nmsg');
+ if(!/^[A-Za-z0-9_.]{3,20}$/.test(un)){m.textContent='Use 3-20 letters, numbers, _ or .';return}
+ this.disabled=true;
+ var pr=await sb.from('profiles').insert({username:un});
+ if(pr.error){this.disabled=false;m.textContent=pr.error.code==='23505'?'That username is taken. Try another.':pr.error.message;return}
+ username=un;var g=await sb.from('profiles').select('club_no').eq('user_id',user.id).maybeSingle(),n=g.data?g.data.club_no:null;
+ document.getElementById('nm').innerHTML='<div><h2>Welcome, @'+esc(un)+'</h2><p>You’re in.'+badge(n)+'</p><button type="button" id="ng">Let’s go</button></div>';
+ document.getElementById('ng').onclick=function(){document.getElementById('nm').hidden=true;maybeOnboard()};
+};
+document.getElementById('add').onclick=function(){if(curTab==='craft')openCraft(null);else openForm(null)};
+document.getElementById('tby').onclick=function(){toolOn=toolOn==='yard'?'':'yard';showTool()};
+document.getElementById('tbg').onclick=function(){toolOn=toolOn==='guide'?'':'guide';showTool()};
+document.getElementById('toolbox').oninput=function(ev){var t=ev.target;if(t.id==='yw'){yW=t.value}else if(t.id==='ye'){yE=t.value}else if(t.getAttribute('data-y')){yp[+t.getAttribute('data-i')][t.getAttribute('data-y')]=t.value}else return;calcYard()};
+document.getElementById('toolbox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;if(b.id==='yadd'){yp.push({w:'',h:'',q:1});showTool()}else if(b.getAttribute('data-yx')!==null){yp.splice(+b.getAttribute('data-yx'),1);if(!yp.length)yp.push({w:'',h:'',q:1});showTool()}};
+document.getElementById('tcr').onclick=function(){tab('craft')};
+document.getElementById('clist2').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openCraft(d.getAttribute('data-id'))};
+document.getElementById('cform').onchange=function(ev){if(ev.target.id==='cph')cpick(ev)};
+document.getElementById('cform').onclick=async function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var g=b.parentNode.id,t=b.textContent,id=b.id;
+ if(g==='ccat'){ccat=t;paintC()}
+ else if(g==='cst'){cstat=t;paintC()}
+ else if(g==='ctq'){var i=ctechs.indexOf(t);if(i<0)ctechs.push(t);else ctechs.splice(i,1);paintC()}
+ else if(g==='clv'){var k=LEVELS.indexOf(t)+1;cdiff=cdiff===k?0:k;paintC()}
+ else if(id==='ctxa'){var x=document.getElementById('ctx'),val=x.value.trim();if(val&&ctechs.indexOf(val)<0){ctechs.push(val);var nb=document.createElement('button');nb.type='button';nb.textContent=val;document.getElementById('ctq').appendChild(nb);paintC()}x.value=''}
+ else if(id==='ccn'){document.getElementById('csheet').hidden=true}
+ else if(id==='csv'){saveCraft(b)}
+ else if(id==='cdl'){delCraft(b)}
+ else if(b.getAttribute('data-x')!==null){cphotos.splice(+b.getAttribute('data-x'),1);drawCThumbs()}
+};
 document.getElementById('list').onclick=function(ev){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))};
 document.getElementById('list').onkeydown=function(ev){if(ev.key==='Enter'){var d=ev.target.closest('.entry');if(d)openForm(d.getAttribute('data-id'))}};
 document.getElementById('q').oninput=render;document.getElementById('tf').onchange=render;
-
-var PREFS='closet_prefs',draft=null,base='',leaveArmed=false;
-var POSES={front:'Front',hip:'Hand on hip',wave:'Peace out'};
-var SKINS={porcelain:'#f6d7c3',sand:'#e2b08c',honey:'#c68a5e',umber:'#8d5a3b',deep:'#5a3728'};
-var HAIRS={sleek:'Sleek',pony:'High pony',bob:'Flip bob'},HCOL={black:'#14110f',brown:'#5b3621',blonde:'#d9b56a',cherry:'#7d1f34'};
-var FRAMES={plain:'Ink',chrome:'Chrome',scallop:'Dotted'},FIN={matte:'Matte',gloss:'Gloss',glitter:'Glitter'},STK={star:'★',heart:'♥',flower:'✿',spark:'✦'};
-var NOIR=[{id:'baby-tee',name:'Baby tee',slot:'top',c:'#d8d8dc',d:'M78 104L94 98Q100 108 106 98L122 104L130 122L119 126L116 118L114 160H86L84 118L81 126L70 122Z'},
-{id:'slip',name:'Slip dress',slot:'top',c:'#111114',d:'M86 108L90 98L92 112Q100 118 108 112L110 98L114 108L112 150L126 238H74L88 150Z'},
-{id:'flares',name:'Low-rise flares',slot:'bottom',c:'#38507a',d:'M85 164H115L118 200L130 278H106L100 204L94 278H70L82 200Z'},
-{id:'mini',name:'Pleated mini',slot:'bottom',c:'#7d1f34',d:'M85 162H115L127 204H73Z'},
-{id:'boots',name:'Platform boots',slot:'shoes',c:'#111114',d:'M78 248H96V290H72V280L78 276ZM104 248H122V276L128 280V290H104Z'},
-{id:'baguette',name:'Baguette bag',slot:'bag',c:'#b9bcc6',d:'M58 172Q70 142 82 172H78Q70 154 62 172ZM50 172H90V192H50Z'},
-{id:'shades',name:'Tiny shades',slot:'head',c:'#111114',d:'M85 58H98V65H85ZM102 58H115V65H102ZM97 60H103V62H97Z'}];
-function fresh(){return{pose:'front',skin:'sand',hair:{style:'sleek',color:'black'},frame:'plain',finish:'matte',stickers:[],equipped:[]}}
-function readPrefs(){var raw=localStorage.getItem(PREFS),p=raw?JSON.parse(raw):{};if(!p.data)p.data={};return p}
-function findPiece(q){return q.src==='noir'?NOIR.filter(function(n){return n.id===q.id})[0]:items.filter(function(e){return e.id===q.id})[0]}
-function worn(src,id){return draft.equipped.some(function(q){return q.src===src&&q.id===id})}
-function toggle(src,id){
- if(worn(src,id)){draft.equipped=draft.equipped.filter(function(q){return !(q.src===src&&q.id===id)});return}
- if(src==='noir'){var slot=findPiece({src:src,id:id}).slot;draft.equipped=draft.equipped.filter(function(q){return q.src!=='noir'||findPiece(q).slot!==slot})}
- else{var logs=draft.equipped.filter(function(q){return q.src==='log'});if(logs.length>=3){draft.equipped.splice(draft.equipped.indexOf(logs[0]),1)}}
- draft.equipped.push({src:src,id:id});
-}
-function figure(){
- var sk=SKINS[draft.skin],h=HCOL[draft.hair.color],st=draft.hair.style;
- function limb(d,w){return '<path d="'+d+'" fill="none" stroke="'+sk+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
- var R={front:'M118 108L130 145L134 180',hip:'M118 108L144 136L116 162',wave:'M118 108L142 128L148 88'},L={front:'M82 108L70 145L66 180',hip:'M82 108L70 145L66 180',wave:'M82 108L68 144L68 178'};
- var back=st==='sleek'?'M74 62Q74 26 100 26T126 62L130 134H70Z':st==='bob'?'M74 62Q74 26 100 26T126 62L128 90L142 98H58L72 90Z':'M96 34Q140 4 148 62T138 118Q136 60 108 40Z';
- var out='<path d="'+back+'" fill="'+h+'"/>'+limb('M90 170L86 280',15)+limb('M110 170L114 280',15)+'<path d="M84 100H116L112 140L118 174H82L88 140Z" fill="'+sk+'"/>'+limb('M100 80V104',13)+limb(L[draft.pose],11)+limb(R[draft.pose],11)+
- '<ellipse cx="100" cy="62" rx="22" ry="27" fill="'+sk+'"/><path d="M78 60Q76 32 100 32T122 60Q108 56 102 40Q94 56 78 60Z" fill="'+h+'"/><path d="M90 61h5M105 61h5M95 76q5 3 10 0" stroke="#221" stroke-width="2" fill="none"/>';
- if(draft.pose==='wave')out+=limb('M148 88L143 74M148 88L154 74',4);
- var order=['shoes','bottom','top','bag','head'];
- order.forEach(function(slot){draft.equipped.forEach(function(q){var n=q.src==='noir'&&findPiece(q);if(!n||n.slot!==slot)return;
-  var move=slot==='bag'&&draft.pose==='wave'?' transform="translate(-2 -2)"':'';
-  out+='<g'+move+'><path d="'+n.d+'" fill="'+n.c+'" stroke="#000" stroke-width="1"/>'+(draft.finish==='gloss'?'<path d="'+n.d+'" fill="url(#gl)"/>':draft.finish==='glitter'?'<path d="'+n.d+'" fill="url(#gt)"/>':'')+'</g>'})});
- return '<svg viewBox="0 0 200 300" role="img" aria-label="Avatar, '+POSES[draft.pose]+' pose"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><pattern id="gt" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff"/><circle cx="7" cy="6" r=".7" fill="#ffd6ee"/></pattern></defs>'+out+'</svg>';
-}
-function group(label,key,map,on){return '<label>'+label+'</label><div class="opts">'+Object.keys(map).map(function(k){var a=on(k);return '<button type="button" aria-pressed="'+a+'" class="'+(a?'on':'')+'" data-k="'+key+'" data-v="'+k+'">'+(key==='skin'||key==='color'?k:map[k])+'</button>'}).join('')+'</div>'}
-function drawAv(msg){
- var pos=[['8px','8px'],['8px','auto'],['45%','8px'],['45%','auto']],keys=Object.keys(STK);
- var stick=draft.stickers.map(function(k){var p=pos[keys.indexOf(k)];return '<span class="st" style="top:'+p[0]+';'+(p[1]==='auto'?'right:8px':'left:'+p[1])+';color:#c2185b">'+STK[k]+'</span>'}).join('');
- var pins=draft.equipped.filter(function(q){return q.src==='log'}).map(function(q){var e=findPiece(q);return e?'<figure>'+(e.photos[0]?'<img alt="" src="'+e.photos[0]+'">':'')+(e.craft?'Craft':'Outfit')+' '+esc(e.date.slice(5))+'</figure>':''}).join('');
- var mine={};items.forEach(function(e){mine[e.id]=esc((e.craft?'Craft: ':'')+(e.bag||fmt(e.date)))});
- var noir={};NOIR.forEach(function(n){noir[n.id]=n.name});
- document.getElementById('avf').innerHTML='<h2>Dress-up</h2><div id="stage" class="f-'+draft.frame+'">'+figure()+stick+'<div class="pins">'+pins+'</div></div>'+
- group('Pose','pose',POSES,function(k){return draft.pose===k})+
- group('House of Noir try-on','noir',noir,function(k){return worn('noir',k)})+
- (items.length?group('My outfits and crafts (pin up to 3)','log',mine,function(k){return worn('log',k)}):'<p class="hint">Log an outfit or craft to pin it here.</p>')+
- group('Skin','skin',SKINS,function(k){return draft.skin===k})+group('Hair','style',HAIRS,function(k){return draft.hair.style===k})+group('Hair color','color',HCOL,function(k){return draft.hair.color===k})+
- group('Frame','frame',FRAMES,function(k){return draft.frame===k})+group('Finish on try-on pieces','finish',FIN,function(k){return draft.finish===k})+group('Stickers','stickers',STK,function(k){return draft.stickers.indexOf(k)>=0})+
- '<p class="hint" role="status">'+(msg||(JSON.stringify(draft)!==base?'Unsaved changes':''))+'</p><div class="bar"><button type="button" class="ghost" id="avc">Close</button><button type="button" id="avs">Save avatar</button></div>';
-}
-function openAv(){
- var saved={};try{saved=readPrefs().data.avatar||{}}catch(e){}
- draft=Object.assign(fresh(),JSON.parse(JSON.stringify(saved)));
- draft.equipped=draft.equipped.filter(findPiece);base=JSON.stringify(draft);leaveArmed=false;
- drawAv();document.getElementById('av').hidden=false;document.getElementById('av').scrollTop=0;
-}
-document.getElementById('dress').onclick=openAv;
-document.getElementById('avf').onclick=function(ev){
- var b=ev.target.closest('button');if(!b)return;
- if(b.id==='avc'){if(JSON.stringify(draft)!==base&&!leaveArmed){leaveArmed=true;b.textContent='Tap again to discard';return}document.getElementById('av').hidden=true;draft=null;return}
- if(b.id==='avs'){try{var p=readPrefs();p.data.avatar=draft;localStorage.setItem(PREFS,JSON.stringify(p));base=JSON.stringify(draft);greet();drawAv('Avatar saved')}catch(e){drawAv('Couldn’t save on this device. Your draft is still here.')}return}
- var k=b.dataset.k,v=b.dataset.v,sh=document.getElementById('av'),top=sh.scrollTop;leaveArmed=false;
- if(k==='noir'||k==='log')toggle(k,v);
- else if(k==='stickers'){var i=draft.stickers.indexOf(v);if(i<0)draft.stickers.push(v);else draft.stickers.splice(i,1)}
- else if(k==='style'||k==='color')draft.hair[k]=v;
- else draft[k]=v;
- drawAv();sh.scrollTop=top;
- var n=document.querySelector('#avf [data-k="'+k+'"][data-v="'+v+'"]');if(n)n.focus({preventScroll:true});
-};
-function greet(){
- var a=fresh(),keep=draft;try{Object.assign(a,readPrefs().data.avatar||{})}catch(e){}
- a.equipped=a.equipped.filter(findPiece);draft=a;document.getElementById('me').innerHTML=figure();draft=keep;
- var last=items.filter(function(e){return e.future}).sort(function(x,y){return y.date.localeCompare(x.date)})[0];
- var t=last?'Hi, love. You left yourself a note: “'+(last.future.length>110?last.future.slice(0,110)+'…':last.future)+'”':'Hi, love. It’s so nice to see you. Your closet missed you.';
- var n=document.getElementById('note');if(n.textContent!==t)n.textContent=t;
-}
-document.getElementById('bx').onclick=function(){document.getElementById('bubble').hidden=true};
-document.getElementById('me').onclick=function(){var b=document.getElementById('bubble');b.hidden=!b.hidden};
-load();render();
+sb.auth.getSession().then(function(r){var ss=r.data.session;if(ss)start(ss.user);else document.getElementById('auth').hidden=false});
 </script></body></html>
