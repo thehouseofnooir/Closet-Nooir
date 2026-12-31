@@ -698,3 +698,5 @@ document.getElementById('list').onkeydown=function(ev){if(ev.key==='Enter'){var 
 document.getElementById('q').oninput=render;document.getElementById('tf').onchange=render;
 sb.auth.getSession().then(function(r){var ss=r.data.session;if(ss)start(ss.user);else document.getElementById('auth').hidden=false});
 </script></body></html>
+
+<script>(function(){try{if(new URLSearchParams(location.search).has('app'))return;if(location.hash.indexOf('type=recovery')>-1||location.hash.indexOf('access_token')>-1)return;if(typeof sb==='undefined'||!sb||!sb.auth)return;sb.auth.getSession().then(function(r){if(!(r&&r.data&&r.data.session))location.replace('archive.html')}).catch(function(){});}catch(e){}})();</script>
