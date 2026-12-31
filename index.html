@@ -15,7 +15,7 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
 header{max-width:640px;margin:auto;padding:30px 18px 18px;text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 h1{font-size:58px;line-height:1;margin:8px 0 14px;letter-spacing:.01em}
-header p{margin:0;padding:10px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+header p{margin:0;padding:10px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:13px;letter-spacing:.02em;color:var(--mute)}
 main{max-width:640px;margin:auto;padding:6px 18px}
 .filters{display:flex;gap:8px;margin:14px 0}
 input,select,textarea,button{font:inherit;color:inherit}
@@ -93,7 +93,7 @@ h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600
 <div id="comm" hidden><p style="margin:12px 0"><a href="archive.html" style="color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-bottom:1px solid var(--gold);text-decoration:none">THE ARCHIVE</a></p><div class="filters"><input id="cq" name="place-search" type="search" autocomplete="off" placeholder="Search a city or place" aria-label="Search a place"><button type="button" id="cs">Search</button></div><div id="clist"></div></div>
 <div id="fol" hidden><div id="flist"></div></div>
 <div id="prof" hidden></div>
-<p class="quote">“As long as you look in the mirror and you’re happy with what you see, to fuck with everyone else.”</p>
+<p class="quote">Don't be afraid to be young and free.</p>
 <div id="foot" style="text-align:center"></div>
 <p style="text-align:center"><button class="ghost" id="cset">Closet settings</button> <button class="ghost" id="so">Sign out</button></p>
 </main>
@@ -309,7 +309,7 @@ async function openProfile(name){
  var isF=!!res[2].data,pub=res[3].data||[],m={};m[p.username]=n;
  var h='<button type="button" class="ghost" data-back="1">Back</button>';
  if(club)h+=safeImg(p.banner)?'<img class="ban" alt="" src="'+p.banner+'">':'<div class="ban ban0"></div>';
- h+='<div class="pc"><div class="phd">(p.avatar_url&&/^(data:image\/|https?:\/\/)/.test(p.avatar_url)?'<img class="av" style="object-fit:cover" alt="" src="'+esc(p.avatar_url)+'">':'<div class="av">'+esc(p.username.slice(0,2).toUpperCase())+'</div>')<div><h2>@'+esc(p.username)+'</h2><div>'+badge(n)+'</div></div></div>';
+ h+='<div class="pc"><div class="phd">'+(p.avatar_url&&/^(data:image\/|https?:\/\/)/.test(p.avatar_url)?'<img class="av" style="object-fit:cover" alt="" src="'+esc(p.avatar_url)+'">':'<div class="av">'+esc(p.username.slice(0,2).toUpperCase())+'</div>')<div><h2>@'+esc(p.username)+'</h2><div>'+badge(n)+'</div></div></div>';
  if(inner&&p.title)h+='<p class="meta">'+esc(p.title)+'</p>';
  if(n!==null&&n<=3&&p.shoutout)h+='<div class="note"><p>'+esc(p.shoutout)+'</p></div>';
  if(p.bio)h+='<p>'+esc(p.bio)+'</p>';h+=socHtml(p.socials);
