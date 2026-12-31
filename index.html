@@ -295,8 +295,8 @@ async function loadFol(){
  var box=document.getElementById('flist');box.innerHTML='<p class="hint">Loading…</p>';
  var f=await sb.from('follows').select('followee').eq('follower',user.id),ids=(f.data||[]).map(function(x){return x.followee});
  if(!ids.length){box.innerHTML='<div class="empty">You’re not following anyone yet. Tap a username in the Community tab to follow people.</div>';return}
- var x=await sb.from('public_outfits').select('*').in('user_id',ids).order('created_at',{ascending:false}).limit(40),rows=x.data||[],m=await clubMap(rows);
- box.innerHTML=rows.map(function(o){return cardHtml(o,m)}).join('')||'<div class="empty">The people you follow haven’t shared an outfit yet.</div>';
+ var pr=await sb.from('profiles').select('user_id,username,title').in('user_id',ids);var x=await sb.from('public_outfits').select('*').in('user_id',ids).order('created_at',{ascending:false}).limit(40),rows=x.data||[],m=await clubMap(rows);
+ box.innerHTML='<div class="sharebox"><p class="meta">Following</p>'+(pr.data||[]).map(function(p){return '<p><button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+(p.title?' · '+esc(p.title):'')+'</p>'}).join('')+'</div>'+rows.map(function(o){return cardHtml(o,m)}).join('')||'<div class="empty">The people you follow haven’t shared an outfit yet.</div>';
 }
 async function openProfile(name){
  curProf=name;newBanner=null;tab('prof');
@@ -313,7 +313,7 @@ async function openProfile(name){
  if(inner&&p.title)h+='<p class="meta">'+esc(p.title)+'</p>';
  if(n!==null&&n<=3&&p.shoutout)h+='<div class="note"><p>'+esc(p.shoutout)+'</p></div>';
  if(p.bio)h+='<p>'+esc(p.bio)+'</p>';h+=socHtml(p.socials);
- h+='<p class="meta">'+(res[0].count||0)+' followers · '+(res[1].count||0)+' following</p>';
+ h+='<p class="meta">'+'<button type="button" class="lnk" data-fol="followers" data-uid="'+p.user_id+'">'+(res[0].count||0)+' followers</button> · '+'<button type="button" class="lnk" data-fol="following" data-uid="'+p.user_id+'">'+(res[1].count||0)+' following</button></p><div id="follist"></div>';
  if(!me)h+='<button type="button" class="'+(isF?'ghost':'')+'" data-f="'+p.user_id+':'+(isF?1:0)+'">'+(isF?'Following':'Follow')+'</button>';
  h+='</div>';
  if(me){
@@ -337,8 +337,8 @@ async function saveProf(b){
  if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
  openProfile(curProf);
 }
-function cardClick(ev){
- var cn=ev.target.closest('button[data-cd]');if(cn){var tr=cn.parentNode.querySelector('.car-track');tr.scrollBy({left:(+cn.getAttribute('data-cd'))*tr.clientWidth,behavior:'smooth'});return}
+async function folList(kind,uid){var box=document.getElementById('follist');if(!box)return;box.innerHTML='<p class="hint">Loading…</p>';var col=kind==='following'?'followee':'follower',key=kind==='following'?'follower':'followee';var f=await sb.from('follows').select(key).eq(col,uid),ids=(f.data||[]).map(function(r){return r[key]});if(f.error||!ids.length){box.innerHTML='<div class="empty">No '+(kind==='following'?'following':'followers')+' yet.</div>';return}var pr=await sb.from('profiles').select('user_id,username,title').in('user_id',ids),rows=pr.data||[];box.innerHTML='<p class="meta">'+(kind==='following'?'Following':'Followers')+'</p>'+(rows.map(function(p){return '<p><button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+(p.title?' · '+esc(p.title):'')+'</p>'}).join('')||'<div class="empty">No one found.</div>');}function cardClick(ev){
+ var fo=ev.target.closest('button[data-fol]');if(fo){folList(fo.getAttribute('data-fol'),decodeURIComponent(fo.getAttribute('data-uid')));return}var cn=ev.target.closest('button[data-cd]');if(cn){var tr=cn.parentNode.querySelector('.car-track');tr.scrollBy({left:(+cn.getAttribute('data-cd'))*tr.clientWidth,behavior:'smooth'});return}
  var u=ev.target.closest('button[data-u]');if(u){openProfile(decodeURIComponent(u.getAttribute('data-u')));return}
  var b=ev.target.closest('button[data-r]');if(!b)return;b.disabled=true;
  sb.from('reports').insert({outfit_id:decodeURIComponent(b.getAttribute('data-r'))}).then(function(r){b.textContent=r.error?'Could not report':'Reported. Thank you.'});
