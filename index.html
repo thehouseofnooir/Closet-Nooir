@@ -234,7 +234,7 @@ async function syncPublic(e){
  if(f.comfy){d.comfy=e.comfy;d.hours=e.hours;d.unit=e.unit}if(f.notes){d.what=e.what;d.notes=e.notes}
  return sb.from('public_outfits').upsert({id:e.id,username:username,place:(f.place&&e.city)?e.city:'',data:d});
 }
-var VIEWS=['mine','craft','comm','fol','prof'],curProf='',newBanner=null;
+var VIEWS=['mine','craft','comm','fol','prof'],curProf='',newBanner=null,newAvatar=null;
 function tab(v){
  curTab=v;VIEWS.forEach(function(x){document.getElementById(x).hidden=x!==v});
  var on=function(id,t){document.getElementById(id).className=t?'':'off'};
@@ -299,7 +299,7 @@ async function loadFol(){
  box.innerHTML='<div class="sharebox"><p class="meta">Following</p>'+(pr.data||[]).map(function(p){return '<p><button type="button" class="lnk" data-u="'+encodeURIComponent(p.username)+'">@'+esc(p.username)+'</button>'+(p.title?' · '+esc(p.title):'')+'</p>'}).join('')+'</div>'+rows.map(function(o){return cardHtml(o,m)}).join('')||'<div class="empty">The people you follow haven’t shared an outfit yet.</div>';
 }
 async function openProfile(name){
- curProf=name;newBanner=null;tab('prof');
+ curProf=name;newBanner=null;newAvatar=null;tab('prof');
  var box=document.getElementById('prof');box.innerHTML='<p class="hint">Loading…</p>';
  var r=await sb.from('profiles').select('*').eq('username',name).maybeSingle(),p=r.data;
  if(!p){box.innerHTML='<div class="empty">We couldn’t find that profile.</div>';return}
@@ -309,7 +309,7 @@ async function openProfile(name){
  var isF=!!res[2].data,pub=res[3].data||[],m={};m[p.username]=n;
  var h='<button type="button" class="ghost" data-back="1">Back</button>';
  if(club)h+=safeImg(p.banner)?'<img class="ban" alt="" src="'+p.banner+'">':'<div class="ban ban0"></div>';
- h+='<div class="pc"><div class="phd"><div class="av">'+esc(p.username.slice(0,2).toUpperCase())+'</div><div><h2>@'+esc(p.username)+'</h2><div>'+badge(n)+'</div></div></div>';
+ h+='<div class="pc"><div class="phd">(p.avatar_url&&/^(data:image\/|https?:\/\/)/.test(p.avatar_url)?'<img class="av" style="object-fit:cover" alt="" src="'+esc(p.avatar_url)+'">':'<div class="av">'+esc(p.username.slice(0,2).toUpperCase())+'</div>')<div><h2>@'+esc(p.username)+'</h2><div>'+badge(n)+'</div></div></div>';
  if(inner&&p.title)h+='<p class="meta">'+esc(p.title)+'</p>';
  if(n!==null&&n<=3&&p.shoutout)h+='<div class="note"><p>'+esc(p.shoutout)+'</p></div>';
  if(p.bio)h+='<p>'+esc(p.bio)+'</p>';h+=socHtml(p.socials);
@@ -318,7 +318,7 @@ async function openProfile(name){
  h+='</div>';
  if(me){
   h+='<div class="sharebox"><label>Edit your profile</label><label for="pb">Bio</label><textarea id="pb" maxlength="160">'+esc(p.bio)+'</textarea>'+socForm(p);
-  if(club)h+='<label for="pbn">Banner photo</label><input id="pbn" type="file" accept="image/*">';else h+='<p class="hint">Banners are for Club Nooir members.</p>';
+  if(club)h+='<label for="pbn">Banner photo</label><input id="pbn" type="file" accept="image/*"><label for="pav">Avatar photo (your profile picture)</label><input id="pav" type="file" accept="image/*">';else h+='<p class="hint">Banners are for Club Nooir members.</p>';
   if(inner)h+='<label for="pt">Title</label><input id="pt" maxlength="30" value="'+esc(p.title).replace(/"/g,'&quot;')+'" placeholder="Bag Collector"><label for="pp">Pinned outfit</label><select id="pp"><option value="">None</option>'+pub.map(function(o){return '<option value="'+encodeURIComponent(o.id)+'"'+(p.pinned===o.id?' selected':'')+'>'+esc((o.data&&o.data.month?mon(o.data.month):'Outfit')+(o.place?' · '+o.place:''))+'</option>'}).join('')+'</select>';
   h+='<p class="hint" id="pmsg" role="status"></p><button type="button" id="psv">Save profile</button></div>';
  }
@@ -332,7 +332,7 @@ function bannerFrom(file){return new Promise(function(res){var r=new FileReader(
 async function saveProf(b){
  var m=document.getElementById('pmsg');b.disabled=true;m.textContent='Saving…';
  var u={bio:v('pb')},t=document.getElementById('pt'),pp=document.getElementById('pp');
- if(t)u.title=t.value.trim();if(document.getElementById('sgi'))u.socials=socRead();if(pp)u.pinned=decodeURIComponent(pp.value);if(newBanner)u.banner=newBanner;
+ if(t)u.title=t.value.trim();if(document.getElementById('sgi'))u.socials=socRead();if(pp)u.pinned=decodeURIComponent(pp.value);if(newBanner)u.banner=newBanner;if(newAvatar)u.avatar_url=newAvatar;
  var r=await sb.from('profiles').update(u).eq('user_id',user.id);
  if(r.error){b.disabled=false;m.textContent='Could not save: '+r.error.message;return}
  openProfile(curProf);
@@ -442,14 +442,14 @@ function normCity(raw){
  return parts.join(', ');
 }
 (function(){var seen={},h='';Object.keys(CITY_AL).forEach(function(k){var c=CITY_AL[k];if(!seen[c]){seen[c]=1;h+='<option value="'+c+'">'}});document.getElementById('cities').innerHTML=h})();
-var SOC=[['instagram','Instagram','https://www.instagram.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['youtube','YouTube','https://www.youtube.com/@'],['facebook','Facebook','https://www.facebook.com/']];
-function socHtml(so){so=so||{};var h=SOC.filter(function(x){return /^[A-Za-z0-9_.-]{1,40}$/.test(so[x[0]]||'')}).map(function(x){return '<a class="soc" href="'+x[2]+encodeURIComponent(so[x[0]])+'" target="_blank" rel="noopener noreferrer">'+x[1]+'</a>'}).join('');return h?'<p class="socs">'+h+'</p>':''}
+var SOC=[['instagram','Instagram','https://www.instagram.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['youtube','YouTube','https://www.youtube.com/@'],['facebook','Facebook','https://www.facebook.com/'],['pinterest','Pinterest','https://www.pinterest.com/']];
+function socHtml(so){so=so||{};var h=SOC.filter(function(x){return /^[A-Za-z0-9_.-]{1,40}$/.test(so[x[0]]||'')}).map(function(x){return '<a class="soc" href="'+x[2]+encodeURIComponent(so[x[0]])+'" target="_blank" rel="noopener noreferrer">'+x[1]+'</a>'}).join('');var w=(so.website||'').trim();if(w){var hu=/^https?:\/\//i.test(w)?w:'https://'+w;h+='<a class="soc" href="'+attr(hu)+'" target="_blank" rel="noopener noreferrer">Website</a>'}return h?'<p class="socs">'+h+'</p>':''}
 function hnd(x){x=String(x||'').trim();var p=x.split('?')[0].split('/').filter(Boolean);x=(p[p.length-1]||'').replace('@','');return /^[A-Za-z0-9_.-]{1,40}$/.test(x)?x:''}
-function socRead(){return{instagram:hnd(document.getElementById('sgi').value),tiktok:hnd(document.getElementById('sgt').value),youtube:hnd(document.getElementById('sgy').value),facebook:hnd(document.getElementById('sgf').value)}}
+function socRead(){return{instagram:hnd(document.getElementById('sgi').value),tiktok:hnd(document.getElementById('sgt').value),youtube:hnd(document.getElementById('sgy').value),facebook:hnd(document.getElementById('sgf').value),pinterest:hnd(document.getElementById('sgp').value),website:(document.getElementById('sgw').value||'').trim().slice(0,200)}}
 function socForm(p){
  if(p.socials===undefined)return '<p class="hint">Social links need one setup step in Supabase first.</p>';
  var so=p.socials||{};
- return '<label>Social links</label><p class="hint">Just your handle, like houseofnooir. Leave blank to hide.</p>'+[['sgi','instagram','Instagram'],['sgt','tiktok','TikTok'],['sgy','youtube','YouTube'],['sgf','facebook','Facebook']].map(function(f){return '<input id="'+f[0]+'" placeholder="'+f[2]+'" maxlength="60" style="margin-top:6px" value="'+attr(so[f[1]]||'')+'" aria-label="'+f[2]+' handle">'}).join('');
+ return '<label>Social links</label><p class="hint">Just your handle, like houseofnooir. Leave blank to hide.</p>'+[['sgi','instagram','Instagram'],['sgt','tiktok','TikTok'],['sgy','youtube','YouTube'],['sgf','facebook','Facebook'],['sgp','pinterest','Pinterest']].map(function(f){return '<input id="'+f[0]+'" placeholder="'+f[2]+'" maxlength="60" style="margin-top:6px" value="'+attr(so[f[1]]||'')+'" aria-label="'+f[2]+' handle">'}).join('')+'<input id="sgw" placeholder="Website (https://yoursite.com)" maxlength="200" style="margin-top:6px" value="'+attr(so.website||'')+'" aria-label="Website URL">';
 }
 async function loadFoot(){var r=await sb.from('profiles').select('socials').eq('club_no',0).maybeSingle();var h=r.data?socHtml(r.data.socials):'';document.getElementById('foot').innerHTML=h?'<p class="meta">Follow House of Nooir</p>'+h:''}
 var yp=[{w:'',h:'',q:1}],yW=45,yE=10,toolOn='';
@@ -661,7 +661,7 @@ document.getElementById('prof').onclick=async function(ev){
  if(b.id==='psv'){saveProf(b);return}
  cardClick(ev);
 };
-document.getElementById('prof').onchange=async function(ev){if(ev.target.id==='pbn'&&ev.target.files[0]){newBanner=await bannerFrom(ev.target.files[0]);var pm=document.getElementById('pmsg');if(pm)pm.textContent=newBanner?'Banner ready. Tap Save profile.':'Could not read that photo.'}};
+document.getElementById('prof').onchange=async function(ev){if(ev.target.id==='pav'&&ev.target.files&&ev.target.files[0]){newAvatar=await bannerFrom(ev.target.files[0]);return}if(ev.target.id==='pbn'&&ev.target.files[0]){newBanner=await bannerFrom(ev.target.files[0]);var pm=document.getElementById('pmsg');if(pm)pm.textContent=newBanner?'Banner ready. Tap Save profile.':'Could not read that photo.'}};
 document.getElementById('nb').onclick=async function(){
  var un=document.getElementById('nu').value.trim(),m=document.getElementById('nmsg');
  if(!/^[A-Za-z0-9_.]{3,20}$/.test(un)){m.textContent='Use 3-20 letters, numbers, _ or .';return}
