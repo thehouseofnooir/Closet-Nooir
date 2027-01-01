@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crafting Tools — House of Nooir</title><style>body{background:#0d0a0b;color:#f3e9d2;font-family:Georgia,serif;margin:0;padding:24px;max-width:760px;margin:auto}h1,h2{color:#c9a227}.card{border:1px solid #c9a22755;border-radius:16px;padding:18px;margin:14px 0;background:#160f13}button.opt{display:block;width:100%;text-align:left;background:#1a1216;color:#f3e9d2;border:1px solid #c9a22755;border-radius:12px;padding:14px;margin:8px 0;font-family:inherit;font-size:16px;cursor:pointer}button.opt.sel{background:#c9a227;color:#111}a{color:#c9a227}footer{margin-top:40px;opacity:.8}</style></head><body>
+<h1>CRAFTING TOOLS</h1><p><i>"As long as you look in the mirror and you're happy with what you see, to fuck with everyone else." — my mom 🖤</i></p>
+<nav><a href="#yarn">Yarn Guide</a> · <a href="#cheat">Crafter's Cheat Sheet</a> · <a href="#price">Price Your Piece</a> · <a href="style.html">Style Floor</a> · <a href="archive.html">Archive</a></nav>
+<h2 id="yarn">Yarn Guide</h2><p>Pick the project. Practice yarn is muslin for knitters. Dollar Tree, $1.25. Learn cheap, start over free.</p>
+<div id="proj"></div><div id="yout"></div>
+<h2 id="cheat">Crafter's Cheat Sheet</h2><p>Don't just go to Michaels. You'll exhaust your wallet.</p>
+<div class="card"><b>Dollar Tree / Dollar General</b> — practice yarn $1.25, notions, storage.</div>
+<div class="card"><b>Walmart</b> — cheaper basics, yarn, fabric cuts.</div>
+<div class="card"><b>Materials for the Arts</b> — Long Island City warehouse, donated supplies, free for qualified students/teachers/nonprofits.</div>
+<div class="card"><b>Artist &amp; Craftsman Supply</b> — Queens Blvd, real art store, student discount.</div>
+<div class="card"><b>WAWAK</b> — online notions, thread, zippers, tools at discount.</div>
+<div class="card"><b>Fabric Wholesale Direct</b> — online fabric by the yard.</div>
+<div class="card"><b>Sewing Parts Online</b> — machine parts and presser feet.</div>
+<div class="card"><b>Jackson Heights Fabrics</b> — our fabric home. When we eat, they have a seat at the table.</div>
+<h2 id="price">Price Your Piece</h2><p>Base bag $52 — clean lining, one jumbo pocket. Add what you build:</p>
+<label><input type="checkbox" class="add" value="7"> Sectional pocket +$7</label><br>
+<label><input type="checkbox" class="add" value="3"> Closure +$3</label><br>
+<label><input type="checkbox" class="add" value="10"> Premium strap +$10</label><br>
+<label><input type="checkbox" class="add" value="14"> Double premium strap +$14</label><br>
+<label><input type="checkbox" class="add" value="6"> Extra pocket +$6</label>
+<p><b>Total before shipping: $<span id="tot">52</span></b></p><p>Price is the price. Cheaper path is the DIY kit — instructions included, outcome yours.</p>
+<footer>House of Noir — where dreams take form. <a href="index.html?app=1">Enter the House</a></footer>
+<script>
+const yarn={Blanket:"Bulky or chenille, washable acrylic. Throw: ~800-1000 yards. Practice on Dollar Tree first.",Sweater:"DK or worsted wool blend for drape and warmth. Adult sweater: ~1000-1500 yards.",Baby:"Soft acrylic or cotton, nothing scratchy. Blanket: ~600-800 yards.",Bag:"Sturdy cotton or acrylic that holds shape. ~200-400 yards.",Scarf:"Worsted, drape matters. ~300-400 yards."};
+const p=document.getElementById('proj');Object.keys(yarn).forEach(k=>{let b=document.createElement('button');b.className='opt';b.textContent=k;b.onclick=()=>{[...p.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');document.getElementById('yout').innerHTML='<div class="card"><b>'+k+'</b><p>'+yarn[k]+'</p></div>'};p.appendChild(b)});
+document.querySelectorAll('.add').forEach(c=>c.onchange=()=>{let t=52;document.querySelectorAll('.add:checked').forEach(x=>t+=+x.value);document.getElementById('tot').textContent=t});
+</script></body></html>
